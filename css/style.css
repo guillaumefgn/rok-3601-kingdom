@@ -192,7 +192,7 @@ strong { color: #fff; }
 /* Stats */
 .stat-tiles {
   max-width: var(--maxw); margin: 0 auto 28px;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: start;
 }
 .stat-tile {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -200,7 +200,6 @@ strong { color: #fff; }
 }
 .stat-label { color: var(--text-muted); font-size: .85rem; }
 .stat-value { font-family: Georgia, serif; font-size: 2rem; line-height: 1.1; color: var(--text); }
-.stat-delta { color: var(--text-muted); font-size: .85rem; }
 
 .chart-card {
   max-width: var(--maxw); margin: 0 auto 28px;
@@ -209,18 +208,6 @@ strong { color: #fff; }
 .chart-card figcaption { margin-bottom: 8px; }
 .chart-card figcaption h3 { font-size: 1.2rem; margin: 0 0 2px; }
 .chart-card figcaption span { color: var(--text-muted); font-size: .85rem; }
-.chart { width: 100%; height: auto; display: block; }
-.chart text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.chart-grid line { stroke: var(--border); stroke-width: 1; }
-.chart-grid line.baseline { stroke: var(--text-muted); }
-.chart-grid text { fill: var(--text-muted); font-size: 12px; text-anchor: end; }
-.chart-bar path { fill: var(--accent); transition: fill .15s; }
-.chart-bar .hit { fill: transparent; }
-.chart-bar:hover path { fill: #f0cd7a; }
-.chart-bar:hover .hit { fill: rgba(255, 255, 255, 0.03); }
-.bar-value { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: middle; }
-.chart-axis text { fill: var(--text); font-size: 13px; font-weight: 600; text-anchor: middle; }
-.chart-axis text.sub { fill: var(--text-muted); font-size: 11px; font-weight: 400; }
 
 .table-wrap { max-width: var(--maxw); margin: 0 auto; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
 .stats-table { width: 100%; border-collapse: collapse; font-size: .92rem; white-space: nowrap; }
@@ -229,7 +216,6 @@ strong { color: #fff; }
 .stats-table tbody tr:last-child td { border-bottom: 0; }
 .stats-table tbody tr:hover { background: var(--surface); }
 .stats-table .num { text-align: right; font-variant-numeric: tabular-nums; }
-.data-note { max-width: var(--maxw); margin: 14px auto 0; color: var(--text-muted); font-size: .8rem; font-style: italic; text-align: center; }
 
 /* Recruitment */
 .sub-head { max-width: var(--maxw); margin: 0 auto 18px; font-size: 1.4rem; }
@@ -264,7 +250,6 @@ strong { color: #fff; }
 }
 @media (max-width: 760px) {
   .recruit-columns, .req-grid { grid-template-columns: 1fr; }
-  .chart-axis text.sub { display: none; }
 }
 
 /* Home: links to each page */
@@ -273,7 +258,7 @@ strong { color: #fff; }
   display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;
 }
 .explore-card {
-  flex: 0 1 calc((100% - 40px) / 3); min-width: 280px;
+  flex: 1 1 calc((100% - 60px) / 4); min-width: 220px;
   display: flex; flex-direction: column; text-decoration: none;
   background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
   border-radius: var(--radius); padding: 24px 26px; transition: transform .2s, border-color .2s;
@@ -293,3 +278,73 @@ strong { color: #fff; }
 }
 .callout-link:hover { border-color: var(--accent); transform: translateY(-2px); }
 .callout-cta { color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+/* Stats: blocks, deaths breakdown, small multiples */
+.block-head { max-width: var(--maxw); margin: 56px auto 6px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.block-head:first-of-type { margin-top: 0; }
+.block-head .sub-head { margin: 0; }
+.live-badge { font-size: .8rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
+.block-intro { max-width: var(--maxw); margin: 0 auto 20px; color: var(--text-muted); }
+
+
+.mini-grid { max-width: var(--maxw); margin: 0 auto 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.chart-card.mini { margin: 0; padding: 18px 18px 12px; }
+.chart-card.mini figcaption h3 { font-size: 1.05rem; }
+.vchart { display: flex; align-items: flex-end; gap: 12px; height: 150px; border-bottom: 1px solid var(--text-muted); margin-top: 10px; }
+.vbar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.vbar-value { font-size: .8rem; font-weight: 700; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.vbar-fill { width: 70%; max-width: 44px; border-radius: 4px 4px 0 0; background: var(--accent); }
+.vbar:hover .vbar-fill { filter: brightness(1.15); }
+.vchart-labels { display: flex; gap: 12px; padding-top: 6px; }
+.vchart-labels span { flex: 1; text-align: center; font-size: .8rem; color: var(--text-muted); }
+
+@media (max-width: 980px) {
+  .mini-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .mini-grid { grid-template-columns: 1fr; }
+}
+
+/* Stats: deaths by troop type and tier, in a tooltip next to the Deads label */
+.info { position: relative; display: inline-block; margin-left: 6px; color: var(--accent); cursor: help; outline: none; }
+.info:focus-visible { border-radius: 50%; box-shadow: 0 0 0 2px var(--accent); }
+.tile-tooltip {
+  position: absolute; top: calc(100% + 8px); left: -20px; z-index: 5;
+  min-width: 300px; padding: 12px 14px; border-radius: 10px; cursor: default;
+  background: #0b1424; border: 1px solid var(--accent); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s;
+}
+.info:hover .tile-tooltip, .info:focus .tile-tooltip { opacity: 1; visibility: visible; }
+.tile-tooltip table { width: 100%; border-collapse: collapse; font-size: .82rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.tile-tooltip th, .tile-tooltip td { padding: 5px 6px; text-align: right; white-space: nowrap; }
+.tile-tooltip th:first-child { text-align: left; }
+.tile-tooltip thead th { color: var(--text-muted); font-weight: 600; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--border); }
+.tile-tooltip tbody th { color: var(--text-muted); font-weight: 500; }
+.tile-tooltip tfoot th, .tile-tooltip tfoot td { border-top: 1px solid var(--border); font-weight: 700; color: var(--text); }
+
+/* Recruitment: migration date */
+.migration-banner {
+  max-width: var(--maxw); margin: 0 auto 40px; padding: 18px 26px;
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent-soft);
+}
+.migration-label { text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; font-weight: 700; color: var(--accent); }
+.migration-date { font-family: Georgia, serif; font-size: 1.6rem; }
+.migration-text { color: var(--text-muted); }
+.steps code { font-size: .9em; padding: 1px 6px; border-radius: 4px; background: var(--surface-hi); color: var(--text); }
+
+/* Home: full-width recruiting card */
+.recruit-hero {
+  max-width: var(--maxw); margin: 0 auto 24px; padding: 32px 36px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  text-decoration: none; border-radius: var(--radius); border: 1px solid var(--accent);
+  background: linear-gradient(110deg, rgba(217, 180, 90, 0.22), rgba(91, 141, 239, 0.14) 70%), var(--surface);
+  transition: transform .2s, box-shadow .2s;
+}
+.recruit-hero:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+.recruit-hero-eyebrow { text-transform: uppercase; letter-spacing: .15em; font-size: .78rem; font-weight: 700; color: var(--accent); }
+.recruit-hero h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 6px 0 8px; }
+.recruit-hero p { margin: 0; color: var(--text-muted); font-size: 1.05rem; }
+.recruit-hero-cta {
+  padding: 12px 22px; border-radius: 999px; background: var(--accent); color: #1a1405; font-weight: 700; white-space: nowrap;
+}
