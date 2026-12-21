@@ -81,7 +81,10 @@
   "rules_mge_criterion_2": "<strong>Équipement</strong> : qualité et niveau des sets d'équipement du gouverneur.",
   "rules_mge_criterion_3": "<strong>Formations</strong> : les formations que le gouverneur a débloquées et qu'il utilise.",
   "rules_tag_exceeded": "Points dépassés",
-  "rules_mge_exceeded": "Chaque place a des points assignés. Les dépasser coûte <strong>30M de chaque ressource</strong> (nourriture, bois, pierre et or) par tranche de 500K points dépassés.",
+  "rules_mge_exceeded": "Chaque place a des points assignés. Les dépasser coûte, dans chaque ressource (nourriture, bois, pierre et or) :",
+  "rules_mge_tier_1": "Jusqu'à 500K points dépassés : <strong>100M</strong>",
+  "rules_mge_tier_2": "Plus de 500K et jusqu'à 1M points dépassés : <strong>200M</strong>",
+  "rules_mge_tier_3": "Plus de 1M points dépassés : <strong>500M</strong>",
   "rules_mge_note": "Pourquoi : donner un commandant MGE à un gouverneur mal équipé, alors que des gouverneurs mieux équipés ne l'ont pas, gaspille la force du royaume. Le commandant va là où il fera le plus de dégâts en KvK.",
 
   "stats_title": "Performances en KvK",

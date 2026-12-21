@@ -81,7 +81,10 @@
   "rules_mge_criterion_2": "<strong>Equipo</strong>: calidad y nivel de los sets de equipo del gobernador.",
   "rules_mge_criterion_3": "<strong>Formaciones</strong>: las formaciones que el gobernador ha desbloqueado y usa.",
   "rules_tag_exceeded": "Puntos superados",
-  "rules_mge_exceeded": "Cada plaza tiene puntos asignados. Superarlos cuesta <strong>30M de cada recurso</strong> (comida, madera, piedra y oro) por cada 500K puntos de más.",
+  "rules_mge_exceeded": "Cada plaza tiene puntos asignados. Superarlos cuesta, en cada recurso (comida, madera, piedra y oro):",
+  "rules_mge_tier_1": "Hasta 500K puntos de más: <strong>100M</strong>",
+  "rules_mge_tier_2": "Más de 500K y hasta 1M puntos de más: <strong>200M</strong>",
+  "rules_mge_tier_3": "Más de 1M puntos de más: <strong>500M</strong>",
   "rules_mge_note": "Por qué: dar un comandante del MGE a un gobernador mal equipado, mientras otros mejor equipados no lo tienen, desperdicia la fuerza del reino. El comandante va donde más daño hará en KvK.",
 
   "stats_title": "Rendimiento en KvK",

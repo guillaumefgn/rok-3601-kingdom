@@ -81,7 +81,10 @@
   "rules_mge_criterion_2": "<strong>Equipment</strong>: quality and level of the governor's gear sets.",
   "rules_mge_criterion_3": "<strong>Formations</strong>: formations the governor has unlocked and uses.",
   "rules_tag_exceeded": "Points exceeded",
-  "rules_mge_exceeded": "Each seat comes with assigned points. Going over them costs <strong>30M of each resource</strong> (food, wood, stone and gold) for every 500K points above.",
+  "rules_mge_exceeded": "Each seat comes with assigned points. Going over them costs, in each resource (food, wood, stone and gold):",
+  "rules_mge_tier_1": "Up to 500K points over: <strong>100M</strong>",
+  "rules_mge_tier_2": "More than 500K and up to 1M points over: <strong>200M</strong>",
+  "rules_mge_tier_3": "More than 1M points over: <strong>500M</strong>",
   "rules_mge_note": "Why: handing an MGE commander to a poorly equipped governor, while better equipped governors don't have it, wastes the kingdom's strength. The commander goes where it will do the most damage in KvK.",
 
   "stats_title": "KvK performance",
