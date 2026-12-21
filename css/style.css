@@ -160,6 +160,7 @@ strong { color: #fff; }
   background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 700;
 }
 .tag-warn { background: rgba(224, 122, 95, 0.15); color: var(--warn); }
+.tag-reward { background: rgba(91, 141, 239, 0.18); color: #b9cdf7; }
 .criteria { padding-left: 22px; }
 .criteria li { margin-bottom: 10px; }
 .criteria li::marker { color: var(--accent); font-weight: 700; }
