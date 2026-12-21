@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rules · Kingdom 3601</title>
+  <meta name="description" content="History, leadership and rules of Kingdom 3601 in Rise of Kingdoms.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-brand"><span class="crest">3601</span> Kingdom 3601</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="recruitment.html">Recruitment</a></li>
+        <li><a href="stats.html">Stats</a></li>
+        <li><a href="rules.html" class="active" aria-current="page">Rules</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="leadership.html">Leadership</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="rules" class="section">
+      <div class="section-head">
+        <h2>Kingdom rules</h2>
+        <p>These rules apply to every governor in 3601. Ignoring them hurts the whole kingdom.</p>
+      </div>
+
+      <nav class="rules-tabs" aria-label="Rules sections">
+        <a class="rules-tab" href="#rule-offseason">Off-season</a>
+        <a class="rules-tab" href="#rule-mge">MGE</a>
+      </nav>
+
+      <article class="rule-card" id="rule-offseason">
+        <h3>Off-season: barbarian forts</h3>
+        <p>The kingdom keeps growing between KvKs. Every governor must clear <strong>around 70 barbarian forts per week</strong>.</p>
+        <ul class="rule-list">
+          <li><span class="tag">Target</span> ~70 forts per week, per governor.</li>
+          <li><span class="tag">Tracking</span> Counts are checked every week from alliance stats.</li>
+          <li><span class="tag tag-warn">Target missed</span> The governor sends resources to the kingdom bank to make up for it.</li>
+        </ul>
+        <p class="rule-note">Why: this isn't about gold heads. Forts bring in resources, action points and speedups. That's what lets the kingdom keep growing during off-season and arrive at the next KvK ready to fight.</p>
+      </article>
+
+      <article class="rule-card" id="rule-mge">
+        <h3>MGE: how seats are assigned</h3>
+        <p>Seats in the Mightiest Governor Event are <strong>reserved</strong>. It's not first come, first served.</p>
+        <p>Seats are assigned on three criteria:</p>
+        <ol class="criteria">
+          <li><strong>Last KvK results</strong>: kills, deads, presence in the key fights.</li>
+          <li><strong>Equipment</strong>: quality and level of the governor's gear sets.</li>
+          <li><strong>Formations</strong>: formations the governor has unlocked and uses.</li>
+        </ol>
+        <p class="rule-note">Why: handing an MGE commander to a poorly equipped governor, while better equipped governors don't have it, wastes the kingdom's strength. The commander goes where it will do the most damage in KvK.</p>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Kingdom 3601 · Fan site, not affiliated with Lilith Games.</p>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.tagName === "A") navLinks.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
