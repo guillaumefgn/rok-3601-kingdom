@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stats · Kingdom 3601</title>
+  <meta name="description" content="Recrutement, performances en KvK et règles du royaume 3601 dans Rise of Kingdoms.">
+  <link rel="alternate" hreflang="en" href="https://rok-3601-kingdom.github.io/stats.html">
+  <link rel="alternate" hreflang="fr" href="https://rok-3601-kingdom.github.io/fr/stats.html">
+  <link rel="alternate" hreflang="es" href="https://rok-3601-kingdom.github.io/es/stats.html">
+  <link rel="alternate" hreflang="ru" href="https://rok-3601-kingdom.github.io/ru/stats.html">
+  <link rel="alternate" hreflang="x-default" href="https://rok-3601-kingdom.github.io/stats.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css?v=725a632e">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-brand"><img class="crest" src="../favicon.svg" alt="" width="40" height="40"> Kingdom 3601</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="recruitment.html">Recrutement</a></li>
+          <li><a href="stats.html" class="active" aria-current="page">Stats</a></li>
+          <li><a href="rules.html">Règles</a></li>
+        </ul>
+        <select class="lang-switch" aria-label="Langue" onchange="window.location.href = this.value">
+          <option value="../stats.html" lang="en">EN · English</option>
+          <option value="../fr/stats.html" lang="fr" selected>FR · Français</option>
+          <option value="../es/stats.html" lang="es">ES · Español</option>
+          <option value="../ru/stats.html" lang="ru">RU · Русский</option>
+        </select>
+        <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- STATS: figures live in _src/data/stats.json. Edit them there, then run build.py. -->
+    <section id="stats" class="section">
+      <div class="section-head">
+        <h2>Performances en KvK</h2>
+        <p>Notre KvK en cours et nos trois dernières saisons.</p>
+      </div>
+
+      <div class="block-head">
+        <h3 class="sub-head">KvK en cours</h3>
+        <span class="live-badge">En cours · données au 21 déc., 15:00</span>
+      </div>
+
+      <div class="stat-tiles">
+        <div class="stat-tile">
+          <span class="stat-label">Kill points</span>
+          <strong class="stat-value">11.87B</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Morts<span class="info" tabindex="0" aria-label="Morts par type de troupe et par tier">ⓘ
+            <span class="tile-tooltip" role="tooltip">
+            <table>
+              <thead><tr><th>Morts</th><th>T4</th><th>T5</th><th>Total</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Infanterie</th><td>7.06M</td><td>20.23M</td><td>27.29M</td></tr>
+              <tr><th scope="row">Cavalerie</th><td>8.08M</td><td>17.74M</td><td>25.82M</td></tr>
+              <tr><th scope="row">Archers</th><td>5.07M</td><td>12.53M</td><td>17.6M</td></tr>
+              <tr><th scope="row">Siège</th><td>382K</td><td>1.23M</td><td>1.61M</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">T4 + T5</th><td>20.59M</td><td>51.73M</td><td>72.32M</td></tr></tfoot>
+            </table>
+            </span></span></span>
+          <strong class="stat-value">80.39M</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Mérite</span>
+          <strong class="stat-value">179.55M</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Soins</span>
+          <strong class="stat-value">613.13M</strong>
+        </div>
+      </div>
+
+      <div class="block-head">
+        <h3 class="sub-head">Les trois derniers KvK</h3>
+      </div>
+      <p class="block-intro">Totaux de tout le royaume 3601. En S142, on s'est classés <strong>12e sur 18</strong> parmi les royaumes de notre groupe.</p>
+
+      <div class="mini-grid">
+        <figure class="chart-card mini">
+          <figcaption><h3>KP</h3><span>Kill points</span></figcaption>
+          <div class="vchart">
+            <div class="vbar" title="S135 · KP: 8.71B">
+              <span class="vbar-value">8.71B</span>
+              <span class="vbar-fill" style="height:53.8%"></span>
+            </div>
+            <div class="vbar" title="S138 · KP: 16.18B">
+              <span class="vbar-value">16.18B</span>
+              <span class="vbar-fill" style="height:100.0%"></span>
+            </div>
+            <div class="vbar" title="S142 · KP: 13.64B">
+              <span class="vbar-value">13.64B</span>
+              <span class="vbar-fill" style="height:84.3%"></span>
+            </div>
+          </div>
+          <div class="vchart-labels">
+            <span>S135</span>
+            <span>S138</span>
+            <span>S142</span>
+          </div>
+        </figure>
+        <figure class="chart-card mini">
+          <figcaption><h3>Morts</h3><span>Troupes mortes</span></figcaption>
+          <div class="vchart">
+            <div class="vbar" title="S135 · Morts: 68.36M">
+              <span class="vbar-value">68.36M</span>
+              <span class="vbar-fill" style="height:67.5%"></span>
+            </div>
+            <div class="vbar" title="S138 · Morts: 101.23M">
+              <span class="vbar-value">101.23M</span>
+              <span class="vbar-fill" style="height:100.0%"></span>
+            </div>
+            <div class="vbar" title="S142 · Morts: 83.29M">
+              <span class="vbar-value">83.29M</span>
+              <span class="vbar-fill" style="height:82.3%"></span>
+            </div>
+          </div>
+          <div class="vchart-labels">
+            <span>S135</span>
+            <span>S138</span>
+            <span>S142</span>
+          </div>
+        </figure>
+        <figure class="chart-card mini">
+          <figcaption><h3>Mérite</h3><span>Mérite gagné</span></figcaption>
+          <div class="vchart">
+            <div class="vbar" title="S135 · Mérite: 127.44M">
+              <span class="vbar-value">127.44M</span>
+              <span class="vbar-fill" style="height:56.5%"></span>
+            </div>
+            <div class="vbar" title="S138 · Mérite: 225.5M">
+              <span class="vbar-value">225.5M</span>
+              <span class="vbar-fill" style="height:100.0%"></span>
+            </div>
+            <div class="vbar" title="S142 · Mérite: 197.87M">
+              <span class="vbar-value">197.87M</span>
+              <span class="vbar-fill" style="height:87.7%"></span>
+            </div>
+          </div>
+          <div class="vchart-labels">
+            <span>S135</span>
+            <span>S138</span>
+            <span>S142</span>
+          </div>
+        </figure>
+        <figure class="chart-card mini">
+          <figcaption><h3>Soins</h3><span>Troupes soignées</span></figcaption>
+          <div class="vchart">
+            <div class="vbar" title="S135 · Soins: 637.5M">
+              <span class="vbar-value">637.5M</span>
+              <span class="vbar-fill" style="height:71.6%"></span>
+            </div>
+            <div class="vbar" title="S138 · Soins: 869.72M">
+              <span class="vbar-value">869.72M</span>
+              <span class="vbar-fill" style="height:97.6%"></span>
+            </div>
+            <div class="vbar" title="S142 · Soins: 890.93M">
+              <span class="vbar-value">890.93M</span>
+              <span class="vbar-fill" style="height:100.0%"></span>
+            </div>
+          </div>
+          <div class="vchart-labels">
+            <span>S135</span>
+            <span>S138</span>
+            <span>S142</span>
+          </div>
+        </figure>
+      </div>
+
+      <div class="table-wrap">
+        <table class="stats-table">
+          <thead>
+            <tr><th>Saison</th><th>Dates</th><th class="num">Kill points</th><th class="num">Morts</th><th class="num">Mérite</th><th class="num">Soins</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>S135</td><td>12 févr. – 11 avr.</td><td class="num">8.71B</td><td class="num">68.36M</td><td class="num">127.44M</td><td class="num">637.5M</td></tr>
+            <tr><td>S138</td><td>8 mai – 29 juin</td><td class="num">16.18B</td><td class="num">101.23M</td><td class="num">225.5M</td><td class="num">869.72M</td></tr>
+            <tr><td>S142</td><td>28 août – 19 oct.</td><td class="num">13.64B</td><td class="num">83.29M</td><td class="num">197.87M</td><td class="num">890.93M</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <p>Kingdom 3601 · Site de fans, non affilié à Lilith Games.</p>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.tagName === "A") navLinks.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

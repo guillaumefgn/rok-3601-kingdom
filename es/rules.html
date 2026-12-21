@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reglas · Kingdom 3601</title>
+  <meta name="description" content="Reclutamiento, rendimiento en KvK y reglas del reino 3601 en Rise of Kingdoms.">
+  <link rel="alternate" hreflang="en" href="https://rok-3601-kingdom.github.io/rules.html">
+  <link rel="alternate" hreflang="fr" href="https://rok-3601-kingdom.github.io/fr/rules.html">
+  <link rel="alternate" hreflang="es" href="https://rok-3601-kingdom.github.io/es/rules.html">
+  <link rel="alternate" hreflang="ru" href="https://rok-3601-kingdom.github.io/ru/rules.html">
+  <link rel="alternate" hreflang="x-default" href="https://rok-3601-kingdom.github.io/rules.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css?v=725a632e">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-brand"><img class="crest" src="../favicon.svg" alt="" width="40" height="40"> Kingdom 3601</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="recruitment.html">Reclutamiento</a></li>
+          <li><a href="stats.html">Estadísticas</a></li>
+          <li><a href="rules.html" class="active" aria-current="page">Reglas</a></li>
+        </ul>
+        <select class="lang-switch" aria-label="Idioma" onchange="window.location.href = this.value">
+          <option value="../rules.html" lang="en">EN · English</option>
+          <option value="../fr/rules.html" lang="fr">FR · Français</option>
+          <option value="../es/rules.html" lang="es" selected>ES · Español</option>
+          <option value="../ru/rules.html" lang="ru">RU · Русский</option>
+        </select>
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="rules" class="section">
+      <div class="section-head">
+        <h2>Reglas del reino</h2>
+        <p>Estas reglas se aplican a todos los gobernadores de 3601. Ignorarlas perjudica a todo el reino.</p>
+      </div>
+
+      <nav class="rules-tabs" aria-label="Secciones de las reglas">
+        <a class="rules-tab" href="#rule-offseason">Off-season</a>
+        <a class="rules-tab" href="#rule-mge">MGE</a>
+      </nav>
+
+      <article class="rule-card" id="rule-offseason">
+        <h3>Off-season: fuertes bárbaros</h3>
+        <p>El reino sigue creciendo entre KvK. Cada gobernador debe destruir <strong>unos 70 fuertes bárbaros por semana</strong>.</p>
+        <ul class="rule-list">
+          <li><span class="tag">Objetivo</span> ~70 fuertes por semana y por gobernador.</li>
+          <li><span class="tag">Seguimiento</span> Las cifras se revisan cada semana con las estadísticas de la alianza.</li>
+          <li><span class="tag tag-warn">Objetivo no cumplido</span> El gobernador envía recursos al banco del reino para compensar.</li>
+          <li><span class="tag tag-reward">Recompensa</span> Los gobernadores más activos en los fuertes bárbaros reciben los trofeos del rey, según el número de fuertes que han destruido.</li>
+        </ul>
+        <p class="rule-note">Por qué: no se trata de conseguir cabezas de oro. Los fuertes dan recursos, puntos de acción y aceleradores. Eso es lo que permite al reino seguir creciendo durante la off-season y llegar al siguiente KvK listo para luchar.</p>
+      </article>
+
+      <article class="rule-card" id="rule-mge">
+        <h3>MGE: cómo se asignan las plazas</h3>
+        <p>Las plazas del Mightiest Governor Event están <strong>reservadas</strong>. No se asignan por orden de llegada.</p>
+        <p>Las plazas se asignan según tres criterios:</p>
+        <ol class="criteria">
+          <li><strong>Resultados del último KvK</strong>: kills, muertes, presencia en los combates clave.</li>
+          <li><strong>Equipo</strong>: calidad y nivel de los sets de equipo del gobernador.</li>
+          <li><strong>Formaciones</strong>: las formaciones que el gobernador ha desbloqueado y usa.</li>
+        </ol>
+        <p class="rule-note">Por qué: dar un comandante del MGE a un gobernador mal equipado, mientras otros mejor equipados no lo tienen, desperdicia la fuerza del reino. El comandante va donde más daño hará en KvK.</p>
+      </article>
+
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <p>Kingdom 3601 · Sitio de fans, sin relación con Lilith Games.</p>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.tagName === "A") navLinks.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

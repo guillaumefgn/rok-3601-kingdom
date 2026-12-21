@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Набор · Kingdom 3601</title>
+  <meta name="description" content="Набор, результаты в КвК и правила королевства 3601 в Rise of Kingdoms.">
+  <link rel="alternate" hreflang="en" href="https://rok-3601-kingdom.github.io/recruitment.html">
+  <link rel="alternate" hreflang="fr" href="https://rok-3601-kingdom.github.io/fr/recruitment.html">
+  <link rel="alternate" hreflang="es" href="https://rok-3601-kingdom.github.io/es/recruitment.html">
+  <link rel="alternate" hreflang="ru" href="https://rok-3601-kingdom.github.io/ru/recruitment.html">
+  <link rel="alternate" hreflang="x-default" href="https://rok-3601-kingdom.github.io/recruitment.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css?v=725a632e">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-brand"><img class="crest" src="../favicon.svg" alt="" width="40" height="40"> Kingdom 3601</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="recruitment.html" class="active" aria-current="page">Набор</a></li>
+          <li><a href="stats.html">Статистика</a></li>
+          <li><a href="rules.html">Правила</a></li>
+        </ul>
+        <select class="lang-switch" aria-label="Язык" onchange="window.location.href = this.value">
+          <option value="../recruitment.html" lang="en">EN · English</option>
+          <option value="../fr/recruitment.html" lang="fr">FR · Français</option>
+          <option value="../es/recruitment.html" lang="es">ES · Español</option>
+          <option value="../ru/recruitment.html" lang="ru" selected>RU · Русский</option>
+        </select>
+        <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="recruitment" class="section">
+      <div class="section-head">
+        <h2>Вступайте в Kingdom 3601</h2>
+        <p>Мы набираем активных губернаторов, которые хотят воевать в КвК. Вот что мы ожидаем и как подать заявку.</p>
+      </div>
+
+      <div class="migration-banner">
+        <span class="migration-label">Открытие миграции</span>
+        <strong class="migration-date">9 января 2027 г.</strong>
+        <span class="migration-text">Свяжитесь с нами заранее, чтобы мы успели проверить ваш аккаунт.</span>
+      </div>
+
+      <h3 class="sub-head">Требования</h3>
+      <div class="req-grid">
+        <div class="req-card">
+          <span class="req-value">1.5B+</span>
+          <span class="req-label">Очки убийств (KP)</span>
+          <p>Доказательство того, что вы уже воевали в КвК, а не только били варваров.</p>
+        </div>
+        <div class="req-card">
+          <span class="req-value">3</span>
+          <span class="req-label">Полных легендарных марша</span>
+          <p>Три полных марша легендарных командиров, готовых к бою в открытом поле и к ралли.</p>
+        </div>
+        <div class="req-card">
+          <span class="req-value">4M+</span>
+          <span class="req-label">Acclaim</span>
+          <p>Не менее 4 млн Acclaim.</p>
+        </div>
+        <div class="req-card">
+          <span class="req-value">Активность</span>
+          <span class="req-label">Межсезонье и КвК</span>
+          <p>Выполняйте нормы межсезонья (см. <a href="rules.html">правила</a>) и будьте активны во время КвК.</p>
+        </div>
+      </div>
+
+      <a class="callout-link" href="stats.html">
+        <span><strong>Хотите знать, с кем будете воевать?</strong> Наш текущий КвК и три последних сезона в цифрах.</span>
+        <span class="callout-cta">Смотреть наши результаты в КвК →</span>
+      </a>
+
+      <div class="recruit-columns">
+        <div class="recruit-block">
+          <h3 class="sub-head">Что вы получите</h3>
+          <ul class="check-list">
+            <li>Организованные КвК с чёткими командами и общим планом.</li>
+            <li>Честное распределение мест в MGE — по результатам и снаряжению.</li>
+            <li>Банк королевства, который помогает отстающим губернаторам.</li>
+            <li>Опытные игроки, которые помогут с билдами и командирами.</li>
+          </ul>
+        </div>
+        <div class="recruit-block">
+          <h3 class="sub-head">Как подать заявку</h3>
+          <ol class="steps">
+            <li><strong>Напишите Soul или Zikkee</strong> в игре или в Discord: <code>_soooul</code> или <code>zikkee_3601</code>.</li>
+            <li><strong>Пришлите скриншоты</strong> профиля, командиров, снаряжения, уровня VIP, ускорений и ресурсов.</li>
+            <li><strong>Мигрируйте</strong>, когда откроется миграция: <strong>9 января 2027 г.</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <p>Kingdom 3601 · Фан-сайт, не связан с Lilith Games.</p>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.tagName === "A") navLinks.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

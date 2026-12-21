@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{html_lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{page_title}}</title>
+  <meta name="description" content="{{meta_description}}">
+{{alternate_links}}
+  <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{root}}css/style.css?v={{css_version}}">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-brand"><img class="crest" src="{{root}}favicon.svg" alt="" width="40" height="40"> Kingdom 3601</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+{{nav_items}}
+        </ul>
+        <select class="lang-switch" aria-label="{{lang_switch_label}}" onchange="window.location.href = this.value">
+{{lang_options}}
+        </select>
+        <button class="nav-toggle" aria-label="{{menu_open}}" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+{{main}}
+
+  <footer class="site-footer">
+    <p>{{footer}}</p>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.tagName === "A") navLinks.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

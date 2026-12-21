@@ -1,0 +1,201 @@
+"""Build every page of the site in every language.
+
+Sources live in _src/ (the leading underscore keeps them off GitHub Pages):
+  layout.html     shared head, menu, language switch and footer
+  pages/*.html    the <main> of each page, with {{key}} placeholders
+  i18n/*.json     one translation file per language
+  data/stats.json KvK figures shown on the stats page
+
+English is written to the repository root, other languages to their own folder (fr/, es/, ru/).
+Run: python3 build.py
+"""
+import hashlib
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+SRC = ROOT / "_src"
+SITE_URL = "https://rok-3601-kingdom.github.io/"
+LANGUAGES = ["en", "fr", "es", "ru"]  # The first one is served from the root.
+LANGUAGE_NAMES = {"en": "EN · English", "fr": "FR · Français", "es": "ES · Español", "ru": "RU · Русский"}
+PAGES = ["index", "recruitment", "stats", "rules"]
+NAV_PAGES = ["recruitment", "stats", "rules"]
+KINGDOM_OPENED = datetime(2024, 8, 20, 18, 36, tzinfo=timezone.utc)
+METRICS = ["kp", "deads", "acclaim", "heals"]
+PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
+# Translations may hold placeholders themselves, like {{migration_date}}: a few passes resolve them.
+MAX_RENDER_PASSES = 3
+
+
+def language_folder(lang):
+    return "" if lang == LANGUAGES[0] else f"{lang}/"
+
+
+def render(template, values):
+    for _ in range(MAX_RENDER_PASSES):
+        template = PLACEHOLDER.sub(lambda match: lookup(values, match.group(1)), template)
+    leftover = PLACEHOLDER.search(template)
+    if leftover:
+        raise ValueError(f"Unresolved placeholder {leftover.group(0)} for language {values['html_lang']}")
+    return template
+
+
+def lookup(values, key):
+    if key not in values:
+        raise KeyError(f"No value for {{{{{key}}}}} in language {values['html_lang']}")
+    return str(values[key])
+
+
+def short_number(value):
+    """Game-style figures: 11.87B, 80.39M, 382K."""
+    for limit, suffix in ((1e9, "B"), (1e6, "M")):
+        if value >= limit:
+            return f"{value / limit:.2f}".rstrip("0").rstrip(".") + suffix
+    if value >= 1e3:
+        return f"{value / 1e3:.0f}K"
+    return f"{value:,.0f}"
+
+
+def kingdom_age_label(t):
+    years = (datetime.now(timezone.utc) - KINGDOM_OPENED).days / 365.25
+    years_label = f"{years:.1f}".replace(".", t["decimal_separator"])
+    return t["home_opened_template"].replace("{date}", t["home_opened_date"]).replace("{years}", years_label)
+
+
+def stat_tile(label, value, tooltip=""):
+    return f'''        <div class="stat-tile">
+          <span class="stat-label">{label}{tooltip}</span>
+          <strong class="stat-value">{short_number(value)}</strong>
+        </div>'''
+
+
+def deaths_tooltip(t, deaths_by_troop):
+    rows = "\n".join(
+        f'              <tr><th scope="row">{t["troop_" + row["troop"]]}</th>'
+        f'<td>{short_number(row["t4"])}</td><td>{short_number(row["t5"])}</td><td>{short_number(row["t4"] + row["t5"])}</td></tr>'
+        for row in deaths_by_troop)
+    total_t4 = sum(row["t4"] for row in deaths_by_troop)
+    total_t5 = sum(row["t5"] for row in deaths_by_troop)
+    return f'''<span class="info" tabindex="0" aria-label="{t["deads_tooltip_label"]}">ⓘ
+            <span class="tile-tooltip" role="tooltip">
+            <table>
+              <thead><tr><th>{t["metric_deads"]}</th><th>T4</th><th>T5</th><th>{t["total"]}</th></tr></thead>
+              <tbody>
+{rows}
+              </tbody>
+              <tfoot><tr><th scope="row">T4 + T5</th><td>{short_number(total_t4)}</td><td>{short_number(total_t5)}</td><td>{short_number(total_t4 + total_t5)}</td></tr></tfoot>
+            </table>
+            </span></span>'''
+
+
+def chart_title(t, metric):
+    return t["metric_kp_short"] if metric == "kp" else t["metric_" + metric]
+
+
+def season_chart(t, metric, seasons):
+    max_value = max(season[metric] for season in seasons)
+    title = chart_title(t, metric)
+    bars = "\n".join(f'''            <div class="vbar" title="{season['season']} · {title}: {short_number(season[metric])}">
+              <span class="vbar-value">{short_number(season[metric])}</span>
+              <span class="vbar-fill" style="height:{season[metric] / max_value * 100:.1f}%"></span>
+            </div>''' for season in seasons)
+    labels = "\n".join(f'            <span>{season["season"]}</span>' for season in seasons)
+    return f'''        <figure class="chart-card mini">
+          <figcaption><h3>{title}</h3><span>{t["hint_" + metric]}</span></figcaption>
+          <div class="vchart">
+{bars}
+          </div>
+          <div class="vchart-labels">
+{labels}
+          </div>
+        </figure>'''
+
+
+def season_row(t, season):
+    cells = "".join(f'<td class="num">{short_number(season[metric])}</td>' for metric in METRICS)
+    return f'            <tr><td>{season["season"]}</td><td>{t["stats_dates_" + season["season"]]}</td>{cells}</tr>'
+
+
+def stats_values(t, stats):
+    current = stats["current"]
+    tiles = [stat_tile(t["metric_kp"], current["kp"]),
+             stat_tile(t["metric_deads"], current["deads"], deaths_tooltip(t, stats["deaths_by_troop"])),
+             stat_tile(t["metric_acclaim"], current["acclaim"]),
+             stat_tile(t["metric_heals"], current["heals"])]
+    return {
+        "stats_tiles": "\n".join(tiles),
+        "stats_charts": "\n".join(season_chart(t, metric, stats["seasons"]) for metric in METRICS),
+        "stats_rows": "\n".join(season_row(t, season) for season in stats["seasons"]),
+    }
+
+
+def nav_items(t, page):
+    items = []
+    for nav_page in NAV_PAGES:
+        current = ' class="active" aria-current="page"' if nav_page == page else ""
+        items.append(f'          <li><a href="{nav_page}.html"{current}>{t["nav_" + nav_page]}</a></li>')
+    return "\n".join(items)
+
+
+def lang_options(lang, page, root):
+    options = []
+    for other in LANGUAGES:
+        selected = " selected" if other == lang else ""
+        href = f"{root}{language_folder(other)}{page}.html"
+        options.append(f'          <option value="{href}" lang="{other}"{selected}>{LANGUAGE_NAMES[other]}</option>')
+    return "\n".join(options)
+
+
+def alternate_links(page):
+    links = [f'  <link rel="alternate" hreflang="{other}" href="{SITE_URL}{language_folder(other)}{page}.html">'
+             for other in LANGUAGES]
+    links.append(f'  <link rel="alternate" hreflang="x-default" href="{SITE_URL}{page}.html">')
+    return "\n".join(links)
+
+
+def load_json(path):
+    with open(path, encoding="utf-8") as file:
+        return json.load(file)
+
+
+def check_same_keys(translations):
+    reference = set(translations[LANGUAGES[0]])
+    for lang, t in translations.items():
+        missing, extra = reference - set(t), set(t) - reference
+        if missing or extra:
+            raise KeyError(f"{lang}.json differs from {LANGUAGES[0]}.json: missing {sorted(missing)}, extra {sorted(extra)}")
+
+
+def build():
+    layout = (SRC / "layout.html").read_text(encoding="utf-8")
+    pages = {page: (SRC / "pages" / f"{page}.html").read_text(encoding="utf-8") for page in PAGES}
+    stats = load_json(SRC / "data" / "stats.json")
+    translations = {lang: load_json(SRC / "i18n" / f"{lang}.json") for lang in LANGUAGES}
+    check_same_keys(translations)
+    # Changes with the stylesheet, so browsers never keep an old copy after a deploy.
+    css_version = hashlib.sha256((ROOT / "css" / "style.css").read_bytes()).hexdigest()[:8]
+
+    for lang, t in translations.items():
+        root = "../" if language_folder(lang) else ""
+        out_dir = ROOT / language_folder(lang)
+        out_dir.mkdir(exist_ok=True)
+        language_values = {**t, **stats_values(t, stats),
+                           "root": root,
+                           "css_version": css_version,
+                           "kingdom_opened_iso": KINGDOM_OPENED.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                           "home_opened_static": kingdom_age_label(t)}
+        for page, page_template in pages.items():
+            values = {**language_values,
+                      "page_title": t["title_" + page],
+                      "nav_items": nav_items(t, page),
+                      "lang_options": lang_options(lang, page, root),
+                      "alternate_links": alternate_links(page)}
+            values["main"] = render(page_template, values)
+            (out_dir / f"{page}.html").write_text(render(layout, values), encoding="utf-8")
+        print(f"{lang}: {len(pages)} pages written to /{language_folder(lang)}")
+
+
+if __name__ == "__main__":
+    build()

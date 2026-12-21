@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Правила · Kingdom 3601</title>
+  <meta name="description" content="Набор, результаты в КвК и правила королевства 3601 в Rise of Kingdoms.">
+  <link rel="alternate" hreflang="en" href="https://rok-3601-kingdom.github.io/rules.html">
+  <link rel="alternate" hreflang="fr" href="https://rok-3601-kingdom.github.io/fr/rules.html">
+  <link rel="alternate" hreflang="es" href="https://rok-3601-kingdom.github.io/es/rules.html">
+  <link rel="alternate" hreflang="ru" href="https://rok-3601-kingdom.github.io/ru/rules.html">
+  <link rel="alternate" hreflang="x-default" href="https://rok-3601-kingdom.github.io/rules.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css?v=725a632e">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-brand"><img class="crest" src="../favicon.svg" alt="" width="40" height="40"> Kingdom 3601</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="recruitment.html">Набор</a></li>
+          <li><a href="stats.html">Статистика</a></li>
+          <li><a href="rules.html" class="active" aria-current="page">Правила</a></li>
+        </ul>
+        <select class="lang-switch" aria-label="Язык" onchange="window.location.href = this.value">
+          <option value="../rules.html" lang="en">EN · English</option>
+          <option value="../fr/rules.html" lang="fr">FR · Français</option>
+          <option value="../es/rules.html" lang="es">ES · Español</option>
+          <option value="../ru/rules.html" lang="ru" selected>RU · Русский</option>
+        </select>
+        <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="rules" class="section">
+      <div class="section-head">
+        <h2>Правила королевства</h2>
+        <p>Эти правила действуют для всех губернаторов 3601. Их нарушение вредит всему королевству.</p>
+      </div>
+
+      <nav class="rules-tabs" aria-label="Разделы правил">
+        <a class="rules-tab" href="#rule-offseason">Межсезонье</a>
+        <a class="rules-tab" href="#rule-mge">MGE</a>
+      </nav>
+
+      <article class="rule-card" id="rule-offseason">
+        <h3>Межсезонье: форты варваров</h3>
+        <p>Королевство продолжает расти между КвК. Каждый губернатор должен уничтожать <strong>около 70 фортов варваров в неделю</strong>.</p>
+        <ul class="rule-list">
+          <li><span class="tag">Норма</span> ~70 фортов в неделю на губернатора.</li>
+          <li><span class="tag">Контроль</span> Результаты проверяются каждую неделю по статистике альянса.</li>
+          <li><span class="tag tag-warn">Норма не выполнена</span> Губернатор отправляет ресурсы в банк королевства в качестве компенсации.</li>
+          <li><span class="tag tag-reward">Награда</span> Самые активные губернаторы на фортах варваров получают трофеи короля — в зависимости от числа уничтоженных фортов.</li>
+        </ul>
+        <p class="rule-note">Зачем: дело не в золотых головах. Форты дают ресурсы, очки действия и ускорения. Именно это позволяет королевству расти в межсезонье и прийти к следующему КвК готовым к бою.</p>
+      </article>
+
+      <article class="rule-card" id="rule-mge">
+        <h3>MGE: как распределяются места</h3>
+        <p>Места в Mightiest Governor Event <strong>закреплены заранее</strong>. Принцип «кто первый пришёл, тот и получил» здесь не работает.</p>
+        <p>Места распределяются по трём критериям:</p>
+        <ol class="criteria">
+          <li><strong>Результаты последнего КвК</strong>: убийства, погибшие войска, участие в ключевых боях.</li>
+          <li><strong>Снаряжение</strong>: качество и уровень комплектов снаряжения губернатора.</li>
+          <li><strong>Построения</strong>: построения, которые губернатор открыл и использует.</li>
+        </ol>
+        <p class="rule-note">Зачем: отдать командира MGE плохо экипированному губернатору, когда у лучше экипированных его нет, — значит растратить силу королевства. Командир достаётся тому, кто нанесёт им больше всего урона в КвК.</p>
+      </article>
+
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <p>Kingdom 3601 · Фан-сайт, не связан с Lilith Games.</p>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.tagName === "A") navLinks.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

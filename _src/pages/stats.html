@@ -1,0 +1,39 @@
+  <main>
+
+    <!-- STATS: figures live in _src/data/stats.json. Edit them there, then run build.py. -->
+    <section id="stats" class="section">
+      <div class="section-head">
+        <h2>{{stats_title}}</h2>
+        <p>{{stats_intro}}</p>
+      </div>
+
+      <div class="block-head">
+        <h3 class="sub-head">{{stats_current}}</h3>
+        <span class="live-badge">{{stats_live}}</span>
+      </div>
+
+      <div class="stat-tiles">
+{{stats_tiles}}
+      </div>
+
+      <div class="block-head">
+        <h3 class="sub-head">{{stats_last_three}}</h3>
+      </div>
+      <p class="block-intro">{{stats_last_intro}}</p>
+
+      <div class="mini-grid">
+{{stats_charts}}
+      </div>
+
+      <div class="table-wrap">
+        <table class="stats-table">
+          <thead>
+            <tr><th>{{stats_season}}</th><th>{{stats_dates}}</th><th class="num">{{metric_kp}}</th><th class="num">{{metric_deads}}</th><th class="num">{{metric_acclaim}}</th><th class="num">{{metric_heals}}</th></tr>
+          </thead>
+          <tbody>
+{{stats_rows}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>

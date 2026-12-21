@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reclutamiento · Kingdom 3601</title>
+  <meta name="description" content="Reclutamiento, rendimiento en KvK y reglas del reino 3601 en Rise of Kingdoms.">
+  <link rel="alternate" hreflang="en" href="https://rok-3601-kingdom.github.io/recruitment.html">
+  <link rel="alternate" hreflang="fr" href="https://rok-3601-kingdom.github.io/fr/recruitment.html">
+  <link rel="alternate" hreflang="es" href="https://rok-3601-kingdom.github.io/es/recruitment.html">
+  <link rel="alternate" hreflang="ru" href="https://rok-3601-kingdom.github.io/ru/recruitment.html">
+  <link rel="alternate" hreflang="x-default" href="https://rok-3601-kingdom.github.io/recruitment.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css?v=725a632e">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-brand"><img class="crest" src="../favicon.svg" alt="" width="40" height="40"> Kingdom 3601</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="recruitment.html" class="active" aria-current="page">Reclutamiento</a></li>
+          <li><a href="stats.html">Estadísticas</a></li>
+          <li><a href="rules.html">Reglas</a></li>
+        </ul>
+        <select class="lang-switch" aria-label="Idioma" onchange="window.location.href = this.value">
+          <option value="../recruitment.html" lang="en">EN · English</option>
+          <option value="../fr/recruitment.html" lang="fr">FR · Français</option>
+          <option value="../es/recruitment.html" lang="es" selected>ES · Español</option>
+          <option value="../ru/recruitment.html" lang="ru">RU · Русский</option>
+        </select>
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="recruitment" class="section">
+      <div class="section-head">
+        <h2>Únete a Kingdom 3601</h2>
+        <p>Reclutamos gobernadores activos que quieran luchar en KvK. Esto es lo que esperamos y cómo postularte.</p>
+      </div>
+
+      <div class="migration-banner">
+        <span class="migration-label">Apertura de la migración</span>
+        <strong class="migration-date">9 de enero de 2027</strong>
+        <span class="migration-text">Contáctanos antes de esa fecha para que podamos revisar tu cuenta.</span>
+      </div>
+
+      <h3 class="sub-head">Requisitos</h3>
+      <div class="req-grid">
+        <div class="req-card">
+          <span class="req-value">1.5B+</span>
+          <span class="req-label">Kill points</span>
+          <p>La prueba de que ya has luchado en KvK, no solo contra bárbaros.</p>
+        </div>
+        <div class="req-card">
+          <span class="req-value">3</span>
+          <span class="req-label">Marchas legendarias completas</span>
+          <p>Tres marchas completas de comandantes legendarios, listas para campo abierto o rallies.</p>
+        </div>
+        <div class="req-card">
+          <span class="req-value">4M+</span>
+          <span class="req-label">Acclaim</span>
+          <p>Al menos 4 millones de Acclaim.</p>
+        </div>
+        <div class="req-card">
+          <span class="req-value">Actividad</span>
+          <span class="req-label">Off-season y KvK</span>
+          <p>Cumple los objetivos de la off-season (consulta las <a href="rules.html">reglas</a>) y mantente activo durante el KvK.</p>
+        </div>
+      </div>
+
+      <a class="callout-link" href="stats.html">
+        <span><strong>¿Quieres saber con quién lucharías?</strong> Nuestro KvK actual y nuestras tres últimas temporadas, en cifras.</span>
+        <span class="callout-cta">Ver nuestro rendimiento en KvK →</span>
+      </a>
+
+      <div class="recruit-columns">
+        <div class="recruit-block">
+          <h3 class="sub-head">Lo que obtienes</h3>
+          <ul class="check-list">
+            <li>KvK organizados, con órdenes claras y un plan común.</li>
+            <li>Plazas del MGE repartidas de forma justa, según el rendimiento y el equipo.</li>
+            <li>Un banco del reino para ayudar a los gobernadores que se quedan atrás.</li>
+            <li>Jugadores con experiencia que te ayudarán con builds y comandantes.</li>
+          </ul>
+        </div>
+        <div class="recruit-block">
+          <h3 class="sub-head">Cómo postularte</h3>
+          <ol class="steps">
+            <li><strong>Contacta con Soul o Zikkee</strong> en el juego, o en Discord: <code>_soooul</code> o <code>zikkee_3601</code>.</li>
+            <li><strong>Envía capturas de pantalla</strong> de tu perfil, comandantes, equipo, nivel VIP, aceleradores y recursos.</li>
+            <li><strong>Migra</strong> cuando se abra la migración, el <strong>9 de enero de 2027</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <p>Kingdom 3601 · Sitio de fans, sin relación con Lilith Games.</p>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.tagName === "A") navLinks.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

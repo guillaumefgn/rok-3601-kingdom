@@ -4,23 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kingdom 3601 · Rise of Kingdoms</title>
-  <meta name="description" content="History, leadership and rules of Kingdom 3601 in Rise of Kingdoms.">
+  <meta name="description" content="Recruitment, KvK performance and rules of Kingdom 3601 in Rise of Kingdoms.">
+  <link rel="alternate" hreflang="en" href="https://rok-3601-kingdom.github.io/index.html">
+  <link rel="alternate" hreflang="fr" href="https://rok-3601-kingdom.github.io/fr/index.html">
+  <link rel="alternate" hreflang="es" href="https://rok-3601-kingdom.github.io/es/index.html">
+  <link rel="alternate" hreflang="ru" href="https://rok-3601-kingdom.github.io/ru/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://rok-3601-kingdom.github.io/index.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=725a632e">
 </head>
 <body>
 
   <header class="site-header">
     <nav class="nav">
       <a href="index.html" class="nav-brand"><img class="crest" src="favicon.svg" alt="" width="40" height="40"> Kingdom 3601</a>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-      <ul class="nav-links">
-        <li><a href="recruitment.html">Recruitment</a></li>
-        <li><a href="stats.html">Stats</a></li>
-        <li><a href="rules.html">Rules</a></li>
-        <li><a href="history.html">History</a></li>
-        <li><a href="leadership.html">Leadership</a></li>
-      </ul>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="recruitment.html">Recruitment</a></li>
+          <li><a href="stats.html">Stats</a></li>
+          <li><a href="rules.html">Rules</a></li>
+        </ul>
+        <select class="lang-switch" aria-label="Language" onchange="window.location.href = this.value">
+          <option value="index.html" lang="en" selected>EN · English</option>
+          <option value="fr/index.html" lang="fr">FR · Français</option>
+          <option value="es/index.html" lang="es">ES · Español</option>
+          <option value="ru/index.html" lang="ru">RU · Русский</option>
+        </select>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
     </nav>
   </header>
 
@@ -29,10 +40,11 @@
       <div class="hero-inner">
         <p class="eyebrow">Rise of Kingdoms</p>
         <h1>Kingdom 3601</h1>
-        <p class="hero-lead">More than two years of wars, alliances and KvKs. This is our story, the people who lead us, and the rules that hold us together.</p>
+        <p class="hero-subtitle" id="kingdom-opened" data-opened="2024-08-20T18:36:00Z" data-locale="en-US" data-template="Opened on {date} ({years} years ago)">Opened on August 20, 2024 (2.3 years ago)</p>
+        <p class="hero-lead">More than two years of wars, alliances and KvKs. Here's how we fight, the rules we play by, and how to join us.</p>
         <div class="hero-stats">
-          <div><strong id="kingdom-age" data-opened="2024-08-20T18:36:00Z">2.3 years</strong><span>since the server opened</span></div>
-          <div><strong>10</strong><span>KvKs fought</span></div>
+          <div><strong>5 / 10</strong><span>KvKs won</span></div>
+          <div><strong>D seed</strong><span>aiming for C or B</span></div>
         </div>
       </div>
     </section>
@@ -58,19 +70,21 @@
           <p>Off-season forts and how MGE seats are assigned.</p>
           <span class="explore-link">Open →</span>
         </a>
-        <a class="explore-card" href="history.html">
-          <h3>Kingdom history</h3>
-          <p>From the server opening to today: the moments that shaped 3601.</p>
-          <span class="explore-link">Open →</span>
-        </a>
-        <a class="explore-card" href="leadership.html">
-          <h3>Leadership</h3>
-          <p>The King, the council and the alliance leaders who run the kingdom.</p>
-          <span class="explore-link">Open →</span>
-        </a>
       </div>
     </section>
+
+    <script>
+      // Opening date and kingdom age in years, recomputed on each visit in the page's language.
+      const openedElement = document.getElementById("kingdom-opened");
+      const { opened, locale, template } = openedElement.dataset;
+      const MS_PER_YEAR = 365.25 * 24 * 3600 * 1000;
+      const ageInYears = (Date.now() - new Date(opened)) / MS_PER_YEAR;
+      const openedLabel = new Date(opened).toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+      const yearsLabel = ageInYears.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      openedElement.textContent = template.replace("{date}", openedLabel).replace("{years}", yearsLabel);
+    </script>
   </main>
+
 
   <footer class="site-footer">
     <p>Kingdom 3601 · Fan site, not affiliated with Lilith Games.</p>
@@ -86,12 +100,6 @@
     navLinks.addEventListener("click", (event) => {
       if (event.target.tagName === "A") navLinks.classList.remove("open");
     });
-
-    // Kingdom age in years, from the server opening date.
-    const ageElement = document.getElementById("kingdom-age");
-    const MS_PER_YEAR = 365.25 * 24 * 3600 * 1000;
-    const ageInYears = (Date.now() - new Date(ageElement.dataset.opened)) / MS_PER_YEAR;
-    ageElement.textContent = `${ageInYears.toFixed(1)} years`;
   </script>
 </body>
 </html>

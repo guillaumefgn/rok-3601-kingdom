@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kingdom 3601 · Rise of Kingdoms</title>
+  <meta name="description" content="Recrutement, performances en KvK et règles du royaume 3601 dans Rise of Kingdoms.">
+  <link rel="alternate" hreflang="en" href="https://rok-3601-kingdom.github.io/index.html">
+  <link rel="alternate" hreflang="fr" href="https://rok-3601-kingdom.github.io/fr/index.html">
+  <link rel="alternate" hreflang="es" href="https://rok-3601-kingdom.github.io/es/index.html">
+  <link rel="alternate" hreflang="ru" href="https://rok-3601-kingdom.github.io/ru/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://rok-3601-kingdom.github.io/index.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css?v=725a632e">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-brand"><img class="crest" src="../favicon.svg" alt="" width="40" height="40"> Kingdom 3601</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="recruitment.html">Recrutement</a></li>
+          <li><a href="stats.html">Stats</a></li>
+          <li><a href="rules.html">Règles</a></li>
+        </ul>
+        <select class="lang-switch" aria-label="Langue" onchange="window.location.href = this.value">
+          <option value="../index.html" lang="en">EN · English</option>
+          <option value="../fr/index.html" lang="fr" selected>FR · Français</option>
+          <option value="../es/index.html" lang="es">ES · Español</option>
+          <option value="../ru/index.html" lang="ru">RU · Русский</option>
+        </select>
+        <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Rise of Kingdoms</p>
+        <h1>Kingdom 3601</h1>
+        <p class="hero-subtitle" id="kingdom-opened" data-opened="2024-08-20T18:36:00Z" data-locale="fr-FR" data-template="Ouvert le {date} (il y a {years} ans)">Ouvert le 20 août 2024 (il y a 2,3 ans)</p>
+        <p class="hero-lead">Plus de deux ans de guerres, d'alliances et de KvK. Voici comment on se bat, les règles qu'on suit et comment nous rejoindre.</p>
+        <div class="hero-stats">
+          <div><strong>5 / 10</strong><span>KvK gagnés</span></div>
+          <div><strong>Seed D</strong><span>objectif : C ou B</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <a class="recruit-hero" href="recruitment.html">
+        <div>
+          <span class="recruit-hero-eyebrow">On recrute</span>
+          <h2>Rejoins Kingdom 3601</h2>
+          <p>On cherche des combattants actifs en KvK. La migration ouvre le <strong>9 janvier 2027</strong>.</p>
+        </div>
+        <span class="recruit-hero-cta">Voir les exigences →</span>
+      </a>
+
+      <div class="explore-grid">
+        <a class="explore-card" href="stats.html">
+          <h3>Performances en KvK</h3>
+          <p>Notre KvK en cours et nos trois dernières saisons, en chiffres.</p>
+          <span class="explore-link">Voir →</span>
+        </a>
+        <a class="explore-card" href="rules.html">
+          <h3>Règles du royaume</h3>
+          <p>Les forts en off-season et l'attribution des places en MGE.</p>
+          <span class="explore-link">Voir →</span>
+        </a>
+      </div>
+    </section>
+
+    <script>
+      // Opening date and kingdom age in years, recomputed on each visit in the page's language.
+      const openedElement = document.getElementById("kingdom-opened");
+      const { opened, locale, template } = openedElement.dataset;
+      const MS_PER_YEAR = 365.25 * 24 * 3600 * 1000;
+      const ageInYears = (Date.now() - new Date(opened)) / MS_PER_YEAR;
+      const openedLabel = new Date(opened).toLocaleDateString(locale, { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+      const yearsLabel = ageInYears.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      openedElement.textContent = template.replace("{date}", openedLabel).replace("{years}", yearsLabel);
+    </script>
+  </main>
+
+
+  <footer class="site-footer">
+    <p>Kingdom 3601 · Site de fans, non affilié à Lilith Games.</p>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.tagName === "A") navLinks.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

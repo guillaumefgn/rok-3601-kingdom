@@ -1,0 +1,19 @@
+{
+  "current": {
+    "kp": 11874812103,
+    "deads": 80390316,
+    "acclaim": 179553485,
+    "heals": 613133304
+  },
+  "deaths_by_troop": [
+    { "troop": "infantry", "t4": 7061552, "t5": 20228417 },
+    { "troop": "cavalry", "t4": 8078978, "t5": 17739849 },
+    { "troop": "archer", "t4": 5067012, "t5": 12532524 },
+    { "troop": "siege", "t4": 382139, "t5": 1228266 }
+  ],
+  "seasons": [
+    { "season": "S135", "kp": 8.71e9, "deads": 68.36e6, "acclaim": 127.44e6, "heals": 637.5e6 },
+    { "season": "S138", "kp": 16.18e9, "deads": 101.23e6, "acclaim": 225.5e6, "heals": 869.72e6 },
+    { "season": "S142", "kp": 13.64e9, "deads": 83.29e6, "acclaim": 197.87e6, "heals": 890.93e6 }
+  ]
+}
