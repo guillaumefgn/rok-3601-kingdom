@@ -1,0 +1,3 @@
+# GitHub Pages would otherwise publish the instructions for coding agents as a page.
+exclude:
+  - AGENTS.md
