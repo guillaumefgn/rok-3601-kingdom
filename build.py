@@ -20,8 +20,8 @@ SRC = ROOT / "_src"
 SITE_URL = "https://rok-3601-kingdom.github.io/"
 LANGUAGES = ["en", "fr", "es", "ru"]  # The first one is served from the root.
 LANGUAGE_NAMES = {"en": "EN · English", "fr": "FR · Français", "es": "ES · Español", "ru": "RU · Русский"}
-PAGES = ["index", "recruitment", "stats", "rules"]
-NAV_PAGES = ["recruitment", "stats", "rules"]
+PAGES = ["index", "recruitment", "stats", "rules", "leadership"]
+NAV_PAGES = ["recruitment", "stats", "rules", "leadership"]
 KINGDOM_OPENED = datetime(2024, 8, 20, 18, 36, tzinfo=timezone.utc)
 METRICS = ["kp", "deads", "acclaim", "heals"]
 PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")

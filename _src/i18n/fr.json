@@ -8,6 +8,7 @@
   "nav_recruitment": "Recrutement",
   "nav_stats": "Stats",
   "nav_rules": "Règles",
+  "nav_leadership": "Leadership",
   "footer": "Kingdom 3601 · Site de fans, non affilié à Lilith Games.",
   "migration_date": "9 janvier 2027",
 
@@ -16,6 +17,7 @@
   "title_stats": "Stats · Kingdom 3601",
   "title_rules": "Règles · Kingdom 3601",
 
+  "title_leadership": "Leadership · Kingdom 3601",
   "home_opened_date": "20 août 2024",
   "home_opened_template": "Ouvert le {date} (il y a {years} ans)",
   "home_lead": "Plus de deux ans de guerres, d'alliances et de KvK. Voici comment on se bat, les règles qu'on suit et comment nous rejoindre.",
@@ -30,6 +32,8 @@
   "home_card_stats_text": "Notre KvK en cours et nos trois dernières saisons, en chiffres.",
   "home_card_rules_title": "Règles du royaume",
   "home_card_rules_text": "Les forts en off-season et l'attribution des places en MGE.",
+  "home_card_leadership_title": "Leadership",
+  "home_card_leadership_text": "Ceux qui dirigent le royaume 3601.",
   "home_card_open": "Voir →",
 
   "rec_title": "Rejoins Kingdom 3601",
@@ -87,6 +91,12 @@
   "rules_mge_tier_3": "Plus de 1M points dépassés : <strong>500M</strong>",
   "rules_mge_note": "Pourquoi : donner un commandant MGE à un gouverneur mal équipé, alors que des gouverneurs mieux équipés ne l'ont pas, gaspille la force du royaume. Le commandant va là où il fera le plus de dégâts en KvK.",
 
+  "lead_title": "Leadership",
+  "lead_intro": "Ceux qui dirigent le royaume 3601.",
+  "lead_role_king": "Roi",
+  "lead_bio_soul": "La légende dit qu'il ne boit que du Red Bull pendant les KvK.",
+  "lead_bio_zikkee": "La légende dit qu'il a volé des gemmes lors du community gathering de Paris.",
+  "lead_bio_ignem": "La légende dit que c'est un dictateur.",
   "stats_title": "Performances en KvK",
   "stats_intro": "Notre KvK en cours et nos trois dernières saisons.",
   "stats_current": "KvK en cours",
