@@ -7,6 +7,7 @@ Sources live in _src/ (the leading underscore keeps them off GitHub Pages):
   data/stats.json KvK figures shown on the stats page
 The game is hand-written in js/game/ and css/game.css: only its page is built here.
 
+sitemap.xml and robots.txt are generated too. social.jpg is the preview shown when a link is shared.
 English is written to the repository root, other languages to their own folder (fr/, es/, ru/).
 Run: python3 build.py
 """
@@ -149,11 +150,32 @@ def lang_options(lang, page, root):
     return "\n".join(options)
 
 
+def page_url(lang, page):
+    """The home page is known by its folder, so search engines don't see it twice."""
+    return SITE_URL + language_folder(lang) + ("" if page == "index" else f"{page}.html")
+
+
 def alternate_links(page):
-    links = [f'  <link rel="alternate" hreflang="{other}" href="{SITE_URL}{language_folder(other)}{page}.html">'
-             for other in LANGUAGES]
-    links.append(f'  <link rel="alternate" hreflang="x-default" href="{SITE_URL}{page}.html">')
+    links = [f'  <link rel="alternate" hreflang="{other}" href="{page_url(other, page)}">' for other in LANGUAGES]
+    links.append(f'  <link rel="alternate" hreflang="x-default" href="{page_url(LANGUAGES[0], page)}">')
     return "\n".join(links)
+
+
+def structured_data(lang, page):
+    """Google reads the site name from the site's home page only."""
+    if page != "index" or lang != LANGUAGES[0]:
+        return ""
+    data = {"@context": "https://schema.org", "@type": "WebSite", "name": "Kingdom 3601",
+            "alternateName": ["Rise of Kingdoms Kingdom 3601", "RoK 3601"], "url": SITE_URL}
+    return f'  <script type="application/ld+json">{json.dumps(data)}</script>'
+
+
+def write_crawler_files():
+    urls = "\n".join(f"  <url><loc>{page_url(lang, page)}</loc></url>" for lang in LANGUAGES for page in PAGES)
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n', encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
 
 
 def content_version(paths):
@@ -200,18 +222,23 @@ def build():
         out_dir.mkdir(exist_ok=True)
         language_values = {**t, **stats_values(t, stats), **game_values(root),
                            "root": root,
+                           "site_url": SITE_URL,
                            "css_version": css_version,
                            "kingdom_opened_iso": KINGDOM_OPENED.strftime("%Y-%m-%dT%H:%M:%SZ"),
                            "home_opened_static": kingdom_age_label(t)}
         for page, page_template in pages.items():
             values = {**language_values,
                       "page_title": t["title_" + page],
+                      "page_description": t["description_" + page],
+                      "page_url": page_url(lang, page),
+                      "structured_data": structured_data(lang, page),
                       "nav_items": nav_items(t, page),
                       "lang_options": lang_options(lang, page, root),
                       "alternate_links": alternate_links(page)}
             values["main"] = render(page_template, values)
             (out_dir / f"{page}.html").write_text(render(layout, values), encoding="utf-8")
         print(f"{lang}: {len(pages)} pages written to /{language_folder(lang)}")
+    write_crawler_files()
 
 
 if __name__ == "__main__":

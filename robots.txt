@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rok-3601-kingdom.github.io/sitemap.xml

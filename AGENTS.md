@@ -17,6 +17,8 @@ Live at https://rok-3601-kingdom.github.io/, served by GitHub Pages from the `ma
 - `_src/layout.html` holds the shared layout, `_src/pages/` the content of each page, `_src/data/stats.json` the KvK figures.
 - `_src/i18n/{en,fr,es,ru}.json` hold every text. The four files must have the same keys, or the build fails.
 - To add a page, create it in `_src/pages/`, then list it in `PAGES` (and `NAV_PAGES` for the menu) in `build.py`.
+- Every page needs its own `title_*` and `description_*` in the four languages: search engines and shared links show them.
+- `sitemap.xml` and `robots.txt` are generated too. `social.jpg` is the preview image of shared links.
 - The build adds a content hash to the CSS and game script URLs, so browsers never keep an old version.
 - Files and folders starting with `_` are not published.
 

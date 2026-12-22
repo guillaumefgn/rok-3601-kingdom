@@ -80,8 +80,8 @@ main > .section:first-child { padding-top: 32px; }
 .hero + .section { padding-top: 32px; }
 .section-alt { background: var(--bg-alt); border-block: 1px solid var(--border); }
 .section-head { max-width: var(--maxw); margin: 0 auto 48px; text-align: center; }
-.section-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
-.section-head h2::after {
+.section-head h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+.section-head h1::after {
   content: ""; display: block; width: 60px; height: 3px;
   background: var(--accent); margin: 14px auto 0; border-radius: 2px;
 }
@@ -144,14 +144,14 @@ main > .section:first-child { padding-top: 32px; }
 }
 .king-emblem { display: block; overflow: visible; width: 200px; max-width: 100%; margin: 0 auto 10px; }
 .king-emblem text { text-anchor: middle; font-family: Georgia, serif; font-size: 34px; font-weight: 700; fill: var(--text); }
-.leader.king h3 { font-size: 1.6rem; }
+.leader.king h2 { font-size: 1.6rem; }
 .leader.king .leader-role { font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; }
 .avatar {
   width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 14px; display: block;
   border: 3px solid var(--border); object-fit: cover;
 }
 .avatar text { text-anchor: middle; font-family: Georgia, serif; font-size: 30px; font-weight: 700; fill: var(--text); }
-.leader h3 { font-size: 1.2rem; margin-bottom: 4px; }
+.leader h2 { font-size: 1.2rem; margin-bottom: 4px; }
 /* Cards with a personal decoration: --tint colours the border and the glow */
 .leader.themed {
   border-color: rgba(var(--tint), .6);
@@ -183,7 +183,7 @@ main > .section:first-child { padding-top: 32px; }
   border-radius: var(--radius); padding: 32px 36px;
 }
 .rule-card + .rule-card { margin-top: 28px; }
-.rule-card h3 { font-size: 1.5rem; }
+.rule-card h2 { font-size: 1.5rem; }
 .rule-list { list-style: none; padding: 0; margin: 20px 0; }
 .rule-list li { padding: 12px 0; border-bottom: 1px solid var(--border); }
 .rule-list li:last-child { border-bottom: 0; }
