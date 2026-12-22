@@ -1,36 +1,24 @@
+import { loadRecording } from "./recordings.js";
+import { TRACKS } from "./tracks.js";
+
 const FADE_IN = 0.25;
 const FADE_OUT = 1.4;
 // Longer than the one second to which browsers slow the timers of a hidden page.
 const LOOKAHEAD = 2.5;
 const TICK_MILLISECONDS = 400;
 
-/** Renders the chunks of a track one after the other and keeps them for the next loops. */
-function createChunkLibrary({ chunkCount, renderChunk }) {
-  const chunks = [];
-  let cancelled = false;
-
-  async function renderAll() {
-    for (let index = chunks.length; index < chunkCount && !cancelled; index++) chunks.push(await renderChunk(index));
-  }
-
-  return { chunks, renderAll, cancel: () => { cancelled = true; } };
-}
-
-/** Plays a track until it is stopped, scheduling each chunk on the audio clock shortly before it is due. */
-function createPerformance(ctx, destination, track, renderer) {
-  const { chunkDuration, chunkCount, renderChunk } = renderer.prepareTrack(track);
-  const library = createChunkLibrary({ chunkCount, renderChunk });
+/** Loops a recording until it is stopped: each loop starts over the reverb tail of the previous one. */
+function startLoop(ctx, destination, recording, { duration, level }) {
   const fader = ctx.createGain();
-  fader.gain.value = 0;
   fader.connect(destination);
   const sources = new Set();
-  let nextIndex = 0;
-  let nextTime;
-  let onStart;
+  let nextTime = ctx.currentTime + 0.05;
+  fader.gain.setValueAtTime(0, nextTime);
+  fader.gain.linearRampToValueAtTime(level, nextTime + FADE_IN);
 
-  function playChunk(buffer, time) {
+  function playOnce(time) {
     const source = ctx.createBufferSource();
-    source.buffer = buffer;
+    source.buffer = recording;
     source.connect(fader);
     source.onended = () => {
       sources.delete(source);
@@ -40,67 +28,58 @@ function createPerformance(ctx, destination, track, renderer) {
     sources.add(source);
   }
 
-  function begin(time) {
-    fader.gain.setValueAtTime(0, time);
-    fader.gain.linearRampToValueAtTime(1, time + FADE_IN);
-    onStart();
-  }
-
   function schedule() {
-    const soonest = ctx.currentTime + 0.05;
-    while (library.chunks[nextIndex] && (nextTime ?? soonest) < ctx.currentTime + LOOKAHEAD) {
-      // Rendering or timers may have been late: the music then resumes from now.
-      const time = Math.max(nextTime ?? soonest, soonest);
-      if (nextTime === undefined) begin(time);
-      playChunk(library.chunks[nextIndex], time);
-      nextTime = time + chunkDuration;
-      nextIndex = (nextIndex + 1) % chunkCount;
-    }
+    if (nextTime > ctx.currentTime + LOOKAHEAD) return;
+    // Timers may have been late: the music then resumes from now.
+    const time = Math.max(nextTime, ctx.currentTime);
+    playOnce(time);
+    nextTime = time + duration;
   }
 
+  schedule();
   const timer = setInterval(schedule, TICK_MILLISECONDS);
 
-  function stop() {
+  return function stop() {
     clearInterval(timer);
-    library.cancel();
     const now = ctx.currentTime;
     fader.gain.cancelScheduledValues(now);
     fader.gain.setTargetAtTime(0, now, FADE_OUT / 4);
     for (const source of sources) source.stop(now + FADE_OUT);
-  }
-
-  return {
-    track,
-    stop,
-    start(whenHeard) {
-      onStart = whenHeard;
-      return library.renderAll();
-    },
   };
 }
 
-export function createMusicPlayer(ctx, destination, renderer) {
-  let audible;
-  let current;
+export function createMusicPlayer(ctx, destination) {
+  let wanted;
+  let stopLoop;
+  // Only the last track stays in memory: it is the one a player hears again when retrying a level.
+  let loaded = {};
 
-  function stop() {
-    audible?.stop();
-    if (current !== audible) current?.stop();
-    audible = undefined;
-    current = undefined;
+  function load(track) {
+    if (loaded.track !== track) loaded = { track, recording: loadRecording(ctx, track) };
+    return loaded.recording;
   }
 
-  function play(track) {
-    if (current?.track === track) return;
-    if (current !== audible) current?.stop();
-    const performance = createPerformance(ctx, destination, track, renderer);
-    current = performance;
-    // The previous track keeps playing until the new one is ready to be heard.
-    const crossfade = () => {
-      audible?.stop();
-      audible = performance;
-    };
-    performance.start(crossfade).catch((error) => console.error(`Cannot render music track "${track}"`, error));
+  function stop() {
+    wanted = undefined;
+    stopLoop?.();
+    stopLoop = undefined;
+  }
+
+  async function play(track) {
+    if (wanted?.track === track) return;
+    const request = { track };
+    wanted = request;
+    try {
+      const recording = await load(track);
+      if (wanted !== request) return;
+      // The previous track keeps playing until the new one is ready to be heard.
+      stopLoop?.();
+      stopLoop = startLoop(ctx, destination, recording, TRACKS[track]);
+    } catch (error) {
+      console.error(`Cannot play music track "${track}"`, error);
+      if (loaded.track === track) loaded = {};
+      if (wanted === request) wanted = undefined;
+    }
   }
 
   return { play, stop };

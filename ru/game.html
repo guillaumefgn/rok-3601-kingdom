@@ -49,7 +49,7 @@
   </header>
 
   <main>
-    <link rel="stylesheet" href="../css/game.css?v=4c471b52">
+    <link rel="stylesheet" href="../css/game.css?v=950de5ba">
 
     <!-- GAME: the code is in js/game/. Every text is here, so that the scripts hold none. -->
     <section id="game" class="game" data-current="menu">
@@ -106,6 +106,16 @@
             </ul>
             <p class="game-touch-help">Левый большой палец — движение, правый — стрельба. Удерживай кнопку, чтобы стрелять без остановки.</p>
             <button type="button" class="game-primary" data-action="start" disabled>Защитить королевство</button>
+            <fieldset class="game-levels" disabled>
+              <legend>Или выбери уровень</legend>
+              <div>
+                <button type="button" data-action="level" data-level="1" aria-label="Уровень 1: Первые звуки рога">1</button>
+                <button type="button" data-action="level" data-level="2" aria-label="Уровень 2: Туман на границе">2</button>
+                <button type="button" data-action="level" data-level="3" aria-label="Уровень 3: Горящие равнины">3</button>
+                <button type="button" data-action="level" data-level="4" aria-label="Уровень 4: Буря над стенами">4</button>
+                <button type="button" data-action="level" data-level="5" aria-label="Уровень 5: Дуэль">5</button>
+              </div>
+            </fieldset>
             <noscript><p>Для игры нужен JavaScript.</p></noscript>
           </div>
         </div>
@@ -169,65 +179,57 @@
     <script type="importmap">
 {
   "imports": {
-    "../js/game/audio/arrangement.js": "../js/game/audio/arrangement.js?v=4c471b52",
-    "../js/game/audio/effect-player.js": "../js/game/audio/effect-player.js?v=4c471b52",
-    "../js/game/audio/effects.js": "../js/game/audio/effects.js?v=4c471b52",
-    "../js/game/audio/mixer.js": "../js/game/audio/mixer.js?v=4c471b52",
-    "../js/game/audio/music-player.js": "../js/game/audio/music-player.js?v=4c471b52",
-    "../js/game/audio/notation.js": "../js/game/audio/notation.js?v=4c471b52",
-    "../js/game/audio/orchestra.js": "../js/game/audio/orchestra.js?v=4c471b52",
-    "../js/game/audio/percussion.js": "../js/game/audio/percussion.js?v=4c471b52",
-    "../js/game/audio/renderer.js": "../js/game/audio/renderer.js?v=4c471b52",
-    "../js/game/audio/samples.js": "../js/game/audio/samples.js?v=4c471b52",
-    "../js/game/audio/scores.js": "../js/game/audio/scores.js?v=4c471b52",
-    "../js/game/audio/sections.js": "../js/game/audio/sections.js?v=4c471b52",
-    "../js/game/audio/synthesis.js": "../js/game/audio/synthesis.js?v=4c471b52",
-    "../js/game/audio.js": "../js/game/audio.js?v=4c471b52",
-    "../js/game/canvas.js": "../js/game/canvas.js?v=4c471b52",
-    "../js/game/characters/arrow.js": "../js/game/characters/arrow.js?v=4c471b52",
-    "../js/game/characters/barbarian-body.js": "../js/game/characters/barbarian-body.js?v=4c471b52",
-    "../js/game/characters/barbarian.js": "../js/game/characters/barbarian.js?v=4c471b52",
-    "../js/game/characters/brute.js": "../js/game/characters/brute.js?v=4c471b52",
-    "../js/game/characters/fire.js": "../js/game/characters/fire.js?v=4c471b52",
-    "../js/game/characters/lucifer-parts.js": "../js/game/characters/lucifer-parts.js?v=4c471b52",
-    "../js/game/characters/lucifer.js": "../js/game/characters/lucifer.js?v=4c471b52",
-    "../js/game/characters/motion.js": "../js/game/characters/motion.js?v=4c471b52",
-    "../js/game/characters/projectile.js": "../js/game/characters/projectile.js?v=4c471b52",
-    "../js/game/characters/raider.js": "../js/game/characters/raider.js?v=4c471b52",
-    "../js/game/characters/runner.js": "../js/game/characters/runner.js?v=4c471b52",
-    "../js/game/characters/shapes.js": "../js/game/characters/shapes.js?v=4c471b52",
-    "../js/game/characters/soul.js": "../js/game/characters/soul.js?v=4c471b52",
-    "../js/game/characters/sprites.js": "../js/game/characters/sprites.js?v=4c471b52",
-    "../js/game/characters.js": "../js/game/characters.js?v=4c471b52",
-    "../js/game/config.js": "../js/game/config.js?v=4c471b52",
-    "../js/game/duel.js": "../js/game/duel.js?v=4c471b52",
-    "../js/game/effects.js": "../js/game/effects.js?v=4c471b52",
-    "../js/game/hud.js": "../js/game/hud.js?v=4c471b52",
-    "../js/game/input.js": "../js/game/input.js?v=4c471b52",
-    "../js/game/lucifer.js": "../js/game/lucifer.js?v=4c471b52",
-    "../js/game/main.js": "../js/game/main.js?v=4c471b52",
-    "../js/game/numbers.js": "../js/game/numbers.js?v=4c471b52",
-    "../js/game/outcome.js": "../js/game/outcome.js?v=4c471b52",
-    "../js/game/renderer.js": "../js/game/renderer.js?v=4c471b52",
-    "../js/game/rules.js": "../js/game/rules.js?v=4c471b52",
-    "../js/game/scene/atmosphere.js": "../js/game/scene/atmosphere.js?v=4c471b52",
-    "../js/game/scene/banners.js": "../js/game/scene/banners.js?v=4c471b52",
-    "../js/game/scene/castle.js": "../js/game/scene/castle.js?v=4c471b52",
-    "../js/game/scene/color.js": "../js/game/scene/color.js?v=4c471b52",
-    "../js/game/scene/land.js": "../js/game/scene/land.js?v=4c471b52",
-    "../js/game/scene/layers.js": "../js/game/scene/layers.js?v=4c471b52",
-    "../js/game/scene/moods.js": "../js/game/scene/moods.js?v=4c471b52",
-    "../js/game/scene/noise.js": "../js/game/scene/noise.js?v=4c471b52",
-    "../js/game/scene/sky.js": "../js/game/scene/sky.js?v=4c471b52",
-    "../js/game/scene/sprites.js": "../js/game/scene/sprites.js?v=4c471b52",
-    "../js/game/scene.js": "../js/game/scene.js?v=4c471b52",
-    "../js/game/soul.js": "../js/game/soul.js?v=4c471b52",
-    "../js/game/view.js": "../js/game/view.js?v=4c471b52",
-    "../js/game/waves.js": "../js/game/waves.js?v=4c471b52"
+    "../js/game/audio/effect-player.js": "../js/game/audio/effect-player.js?v=950de5ba",
+    "../js/game/audio/mixer.js": "../js/game/audio/mixer.js?v=950de5ba",
+    "../js/game/audio/music-player.js": "../js/game/audio/music-player.js?v=950de5ba",
+    "../js/game/audio/recordings.js": "../js/game/audio/recordings.js?v=950de5ba",
+    "../js/game/audio/tracks.js": "../js/game/audio/tracks.js?v=950de5ba",
+    "../js/game/audio.js": "../js/game/audio.js?v=950de5ba",
+    "../js/game/canvas.js": "../js/game/canvas.js?v=950de5ba",
+    "../js/game/characters/arrow.js": "../js/game/characters/arrow.js?v=950de5ba",
+    "../js/game/characters/barbarian-body.js": "../js/game/characters/barbarian-body.js?v=950de5ba",
+    "../js/game/characters/barbarian.js": "../js/game/characters/barbarian.js?v=950de5ba",
+    "../js/game/characters/brute.js": "../js/game/characters/brute.js?v=950de5ba",
+    "../js/game/characters/fire.js": "../js/game/characters/fire.js?v=950de5ba",
+    "../js/game/characters/lucifer-parts.js": "../js/game/characters/lucifer-parts.js?v=950de5ba",
+    "../js/game/characters/lucifer.js": "../js/game/characters/lucifer.js?v=950de5ba",
+    "../js/game/characters/motion.js": "../js/game/characters/motion.js?v=950de5ba",
+    "../js/game/characters/projectile.js": "../js/game/characters/projectile.js?v=950de5ba",
+    "../js/game/characters/raider.js": "../js/game/characters/raider.js?v=950de5ba",
+    "../js/game/characters/runner.js": "../js/game/characters/runner.js?v=950de5ba",
+    "../js/game/characters/shapes.js": "../js/game/characters/shapes.js?v=950de5ba",
+    "../js/game/characters/soul.js": "../js/game/characters/soul.js?v=950de5ba",
+    "../js/game/characters/sprites.js": "../js/game/characters/sprites.js?v=950de5ba",
+    "../js/game/characters.js": "../js/game/characters.js?v=950de5ba",
+    "../js/game/config.js": "../js/game/config.js?v=950de5ba",
+    "../js/game/duel.js": "../js/game/duel.js?v=950de5ba",
+    "../js/game/effects.js": "../js/game/effects.js?v=950de5ba",
+    "../js/game/hud.js": "../js/game/hud.js?v=950de5ba",
+    "../js/game/input.js": "../js/game/input.js?v=950de5ba",
+    "../js/game/lucifer.js": "../js/game/lucifer.js?v=950de5ba",
+    "../js/game/main.js": "../js/game/main.js?v=950de5ba",
+    "../js/game/numbers.js": "../js/game/numbers.js?v=950de5ba",
+    "../js/game/outcome.js": "../js/game/outcome.js?v=950de5ba",
+    "../js/game/renderer.js": "../js/game/renderer.js?v=950de5ba",
+    "../js/game/rules.js": "../js/game/rules.js?v=950de5ba",
+    "../js/game/scene/atmosphere.js": "../js/game/scene/atmosphere.js?v=950de5ba",
+    "../js/game/scene/banners.js": "../js/game/scene/banners.js?v=950de5ba",
+    "../js/game/scene/castle.js": "../js/game/scene/castle.js?v=950de5ba",
+    "../js/game/scene/color.js": "../js/game/scene/color.js?v=950de5ba",
+    "../js/game/scene/land.js": "../js/game/scene/land.js?v=950de5ba",
+    "../js/game/scene/layers.js": "../js/game/scene/layers.js?v=950de5ba",
+    "../js/game/scene/moods.js": "../js/game/scene/moods.js?v=950de5ba",
+    "../js/game/scene/noise.js": "../js/game/scene/noise.js?v=950de5ba",
+    "../js/game/scene/sky.js": "../js/game/scene/sky.js?v=950de5ba",
+    "../js/game/scene/sprites.js": "../js/game/scene/sprites.js?v=950de5ba",
+    "../js/game/scene.js": "../js/game/scene.js?v=950de5ba",
+    "../js/game/soul.js": "../js/game/soul.js?v=950de5ba",
+    "../js/game/view.js": "../js/game/view.js?v=950de5ba",
+    "../js/game/waves.js": "../js/game/waves.js?v=950de5ba"
   }
 }
     </script>
-    <script type="module" src="../js/game/main.js?v=4c471b52"></script>
+    <script type="module" src="../js/game/main.js?v=950de5ba"></script>
   </main>
 
 

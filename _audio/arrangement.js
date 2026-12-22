@@ -97,5 +97,5 @@ export function arrange(score) {
     sectionBeat += section.chords.length * beatsPerBar;
   }
   notes.sort((a, b) => a.time - b.time);
-  return { notes, chords, barDuration: beatsPerBar * secondsPerBeat, duration: sectionBeat * secondsPerBeat };
+  return { notes, chords, duration: sectionBeat * secondsPerBeat };
 }

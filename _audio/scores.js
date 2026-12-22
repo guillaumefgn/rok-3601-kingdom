@@ -1,4 +1,4 @@
-// Original compositions. `keyOffset` is the tonic in semitones from D, so that tuned effects match the track.
+// Original compositions. `keyOffset` is the tonic in semitones from D, so that fanfares match the track.
 
 const drums = (instrument, pattern, velocity) => ({ role: "drums", instrument, pattern, velocity });
 const chords = (instrument, low, pattern, velocity, hold) => ({ role: "chords", instrument, low, pattern, velocity, hold });
@@ -11,7 +11,6 @@ const MENU_ANSWER = `D4/1.5 E4/0.5 F4/1 A4/1 | C5/2 A4/1 G4/1 | Bb4/1.5 A4/0.5 G
 
 const MENU = {
   tempo: 66,
-  barsPerChunk: 2,
   keyOffset: 0,
   sections: [
     {
@@ -48,7 +47,6 @@ const WAR_DRUM = "X.....x.o.....x.|X.....x.o...x.x.";
 
 const LEVEL_1 = {
   tempo: 92,
-  barsPerChunk: 2,
   keyOffset: 0,
   sections: [
     {
@@ -91,7 +89,6 @@ const GALLOP = "1.111.111.111.5.";
 
 const LEVEL_2 = {
   tempo: 108,
-  barsPerChunk: 2,
   keyOffset: 2,
   sections: [
     {
@@ -136,7 +133,6 @@ const MARCH_DRUM = "X..xx.x.X..xx.x.|X..xx.x.X.x.o.oo";
 
 const LEVEL_3 = {
   tempo: 120,
-  barsPerChunk: 2,
   keyOffset: -2,
   sections: [
     {
@@ -200,7 +196,6 @@ const EIGHT_BAR_CRASH = `X...............${"|................".repeat(7)}`;
 
 const LEVEL_4 = {
   tempo: 138,
-  barsPerChunk: 4,
   keyOffset: 2,
   sections: [
     {
@@ -280,7 +275,6 @@ const duelParts = (intensity) => [
 
 const LEVEL_5 = {
   tempo: 152,
-  barsPerChunk: 4,
   keyOffset: 0,
   sections: [
     {

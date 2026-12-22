@@ -188,7 +188,7 @@ def content_version(paths):
 
 def game_values(root):
     modules = sorted((ROOT / "js" / "game").rglob("*.js"))
-    version = content_version([*modules, ROOT / "css" / "game.css"])
+    version = content_version([*modules, ROOT / "css" / "game.css", *sorted((ROOT / "audio").glob("*.m4a"))])
     urls = [f"{root or './'}{module.relative_to(ROOT).as_posix()}" for module in modules]
     # Modules import each other by plain path: the import map adds the version to every one of them.
     import_map = {"imports": {url: f"{url}?v={version}" for url in urls}}

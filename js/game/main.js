@@ -38,6 +38,7 @@ let isMuted = false;
 
 const actions = {
   start: () => openLevel(1),
+  level: (button) => openLevel(Number(button.dataset.level)),
   fight: () => showScreen("playing"),
   pause: togglePause,
   resume: togglePause,
@@ -171,9 +172,10 @@ function handleAttentionChange() {
 root.addEventListener("click", (event) => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
+  actions[button.dataset.action](button);
+  // After the action, so that a first click on a level does not load the menu music for nothing.
   audio.unlock();
   audio.playEffect("click");
-  actions[button.dataset.action]();
 });
 // Long presses on the controls must not open the browser's menu.
 stage.addEventListener("contextmenu", (event) => event.preventDefault());
@@ -188,4 +190,5 @@ new ResizeObserver(renderer.resizeSoon).observe(stage);
 
 audio.playMusic("menu");
 root.querySelector('[data-action="start"]').disabled = false;
+root.querySelector(".game-levels").disabled = false;
 requestAnimationFrame(frame);

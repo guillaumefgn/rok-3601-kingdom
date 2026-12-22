@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<title>Recording</title>
+<script type="module">
+import { EFFECTS } from "./effects.js";
+import { createRenderer } from "./renderer.js";
+import { STINGERS, TRACKS } from "./scores.js";
+
+const SAMPLE_RATE = 44100;
+const renderer = createRenderer(SAMPLE_RATE);
+
+function measurePeak(buffer) {
+  let peak = 0;
+  for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+    for (const sample of buffer.getChannelData(channel)) peak = Math.max(peak, Math.abs(sample));
+  }
+  return peak;
+}
+
+function encodeWav(buffer, gain) {
+  const channels = Array.from({ length: buffer.numberOfChannels }, (_, index) => buffer.getChannelData(index));
+  const blockSize = channels.length * 2;
+  const dataSize = buffer.length * blockSize;
+  const view = new DataView(new ArrayBuffer(44 + dataSize));
+  const writeText = (offset, text) => [...text].forEach((letter, index) => view.setUint8(offset + index, letter.charCodeAt(0)));
+  writeText(0, "RIFF");
+  view.setUint32(4, 36 + dataSize, true);
+  writeText(8, "WAVEfmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, channels.length, true);
+  view.setUint32(24, SAMPLE_RATE, true);
+  view.setUint32(28, SAMPLE_RATE * blockSize, true);
+  view.setUint16(32, blockSize, true);
+  view.setUint16(34, 16, true);
+  writeText(36, "data");
+  view.setUint32(40, dataSize, true);
+  let offset = 44;
+  for (let frame = 0; frame < buffer.length; frame++) {
+    for (const samples of channels) {
+      view.setInt16(offset, Math.round(samples[frame] * gain * 32767), true);
+      offset += 2;
+    }
+  }
+  return view.buffer;
+}
+
+async function toBase64(bytes) {
+  const url = await new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.readAsDataURL(new Blob([bytes]));
+  });
+  return url.slice(url.indexOf(",") + 1);
+}
+
+window.recordingNames = { effects: Object.keys(EFFECTS), stingers: Object.keys(STINGERS), tracks: Object.keys(TRACKS) };
+
+/** Every file is recorded at the same peak: `peak` is the level that the score really had. */
+window.record = async (name, preroll, recordedPeak) => {
+  const score = TRACKS[name] ?? STINGERS[name];
+  const { buffer, duration } = score ? await renderer.renderScore(score, preroll) : { buffer: await renderer.renderEffect(name) };
+  const peak = measurePeak(buffer);
+  return { peak, duration, keyOffset: score?.keyOffset, wav: await toBase64(encodeWav(buffer, recordedPeak / peak)) };
+};
+</script>

@@ -106,16 +106,16 @@ function buildClick(ctx, out, { noise }) {
   playNoise(ctx, out, noise, { from: 2400, q: 1.5, duration: 0.02, peak: 0.4, attack: 0.001 });
 }
 
-/** seconds: rendered length. peak: playback peak level. variation: random pitch spread. duck: music level meanwhile. */
+/** seconds: recorded length. The playback settings are in js/game/audio/effect-player.js. */
 export const EFFECTS = {
-  click: { seconds: 0.1, build: buildClick, peak: 0.3, variation: 0.02 },
-  shoot: { seconds: 0.26, build: buildShoot, peak: 0.46, variation: 0.09 },
-  arrowHit: { seconds: 0.18, build: buildArrowHit, peak: 0.5, variation: 0.1 },
-  barbarianKilled: { seconds: 0.38, build: buildBarbarianKilled, peak: 0.58, variation: 0.12 },
-  throwBarbarian: { seconds: 0.4, build: buildThrowBarbarian, peak: 0.5, variation: 0.1 },
-  throwProjectile: { seconds: 0.65, build: buildThrowProjectile, peak: 0.5, variation: 0.1 },
-  barbarianCrossed: { seconds: 1.8, build: buildBarbarianCrossed, peak: 0.65, variation: 0.03, duck: 0.6 },
-  soulHit: { seconds: 1.6, build: buildSoulHit, peak: 0.65, variation: 0.06, duck: 0.6 },
-  luciferHit: { seconds: 0.5, build: buildLuciferHit, peak: 0.6, variation: 0.1 },
-  luciferPhase: { seconds: 3.4, build: buildLuciferPhase, peak: 0.75, variation: 0.03, duck: 0.45 },
+  click: { seconds: 0.1, build: buildClick },
+  shoot: { seconds: 0.26, build: buildShoot },
+  arrowHit: { seconds: 0.18, build: buildArrowHit },
+  barbarianKilled: { seconds: 0.38, build: buildBarbarianKilled },
+  throwBarbarian: { seconds: 0.4, build: buildThrowBarbarian },
+  throwProjectile: { seconds: 0.65, build: buildThrowProjectile },
+  barbarianCrossed: { seconds: 1.8, build: buildBarbarianCrossed },
+  soulHit: { seconds: 1.6, build: buildSoulHit },
+  luciferHit: { seconds: 0.5, build: buildLuciferHit },
+  luciferPhase: { seconds: 3.4, build: buildLuciferPhase },
 };

@@ -1,23 +1,21 @@
 import { assertEffectName, createEffectPlayer } from "./audio/effect-player.js";
 import { createMixer } from "./audio/mixer.js";
 import { createMusicPlayer } from "./audio/music-player.js";
-import { createRenderer } from "./audio/renderer.js";
-import { TRACKS } from "./audio/scores.js";
+import { TRACKS } from "./audio/tracks.js";
 
 function createEngine() {
   const ctx = new AudioContext();
-  const renderer = createRenderer(ctx.sampleRate);
   const mixer = createMixer(ctx);
   return {
     ctx,
     mixer,
-    music: createMusicPlayer(ctx, mixer.music, renderer),
-    effects: createEffectPlayer(ctx, mixer, renderer),
+    music: createMusicPlayer(ctx, mixer.music),
+    effects: createEffectPlayer(ctx, mixer),
   };
 }
 
 function isSupported() {
-  return typeof AudioContext !== "undefined" && typeof OfflineAudioContext !== "undefined";
+  return typeof AudioContext !== "undefined";
 }
 
 export function createAudio() {

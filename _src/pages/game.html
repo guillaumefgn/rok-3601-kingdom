@@ -56,6 +56,16 @@
             </ul>
             <p class="game-touch-help">{{game_help_touch}}</p>
             <button type="button" class="game-primary" data-action="start" disabled>{{game_start}}</button>
+            <fieldset class="game-levels" disabled>
+              <legend>{{game_choose_level}}</legend>
+              <div>
+                <button type="button" data-action="level" data-level="1" aria-label="{{game_level}} 1: {{game_level_1_title}}">1</button>
+                <button type="button" data-action="level" data-level="2" aria-label="{{game_level}} 2: {{game_level_2_title}}">2</button>
+                <button type="button" data-action="level" data-level="3" aria-label="{{game_level}} 3: {{game_level_3_title}}">3</button>
+                <button type="button" data-action="level" data-level="4" aria-label="{{game_level}} 4: {{game_level_4_title}}">4</button>
+                <button type="button" data-action="level" data-level="5" aria-label="{{game_level}} 5: {{game_level_5_title}}">5</button>
+              </div>
+            </fieldset>
             <noscript><p>{{game_no_script}}</p></noscript>
           </div>
         </div>
