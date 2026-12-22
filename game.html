@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Siege of 3601 · Kingdom 3601</title>
+  <meta name="description" content="Recruitment, KvK performance and rules of Kingdom 3601 in Rise of Kingdoms.">
+  <link rel="alternate" hreflang="en" href="https://rok-3601-kingdom.github.io/game.html">
+  <link rel="alternate" hreflang="fr" href="https://rok-3601-kingdom.github.io/fr/game.html">
+  <link rel="alternate" hreflang="es" href="https://rok-3601-kingdom.github.io/es/game.html">
+  <link rel="alternate" hreflang="ru" href="https://rok-3601-kingdom.github.io/ru/game.html">
+  <link rel="alternate" hreflang="x-default" href="https://rok-3601-kingdom.github.io/game.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=4f1bfd11">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="nav-brand"><img class="crest" src="favicon.svg" alt="" width="40" height="40"> Kingdom 3601</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="recruitment.html">Recruitment</a></li>
+          <li><a href="stats.html">Stats</a></li>
+          <li><a href="rules.html">Rules</a></li>
+          <li><a href="leadership.html">Leadership</a></li>
+          <li><a href="game.html" class="active" aria-current="page">Game</a></li>
+        </ul>
+        <select class="lang-switch" aria-label="Language" onchange="window.location.href = this.value">
+          <option value="game.html" lang="en" selected>EN · English</option>
+          <option value="fr/game.html" lang="fr">FR · Français</option>
+          <option value="es/game.html" lang="es">ES · Español</option>
+          <option value="ru/game.html" lang="ru">RU · Русский</option>
+        </select>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <link rel="stylesheet" href="css/game.css?v=4c471b52">
+
+    <!-- GAME: the code is in js/game/. Every text is here, so that the scripts hold none. -->
+    <section id="game" class="game" data-current="menu">
+      <div class="game-stage" tabindex="-1">
+        <canvas role="img" aria-label="The battlefield: Lucifer at the top, Soul and the castle at the bottom"></canvas>
+
+        <div class="game-hud" data-mode="waves">
+          <div class="game-hud-info">
+            <span class="game-badge">Level <b data-hud="level">1</b></span>
+            <span class="game-badge game-waves-only">Wave <b><span data-hud="wave">1</span>/<span data-hud="wave-count">3</span></b></span>
+          </div>
+          <div class="game-lives game-waves-only" data-hud="lives" role="meter" aria-label="Lives" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3">
+            <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#game-life"/></svg>
+            <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#game-life"/></svg>
+            <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#game-life"/></svg>
+          </div>
+          <div class="game-bars game-duel-only">
+            <div class="game-bar"><span>Lucifer</span><div class="game-bar-track is-lucifer" data-hud="lucifer-bar" role="meter" aria-label="Lucifer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div></div>
+            <div class="game-bar"><span>Soul</span><div class="game-bar-track is-soul" data-hud="soul-bar" role="meter" aria-label="Soul" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div></div>
+          </div>
+        </div>
+
+        <div class="game-tools">
+          <button type="button" class="game-tool" data-action="mute" aria-pressed="false" aria-label="Mute the sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="game-sound-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="game-sound-off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+          </button>
+          <button type="button" class="game-tool" data-action="pause" aria-label="Pause" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+          </button>
+        </div>
+
+        <p class="game-wave-banner" aria-hidden="true">Wave <span data-hud="wave">1</span></p>
+
+        <div class="game-touch">
+          <div class="game-move" role="group" aria-label="Move left or right">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M31 9L13 24l18 15z"/></svg>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 9l18 15-18 15z"/></svg>
+          </div>
+          <button type="button" class="game-fire" aria-label="Shoot">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 40C14 22 50 22 52 40" class="game-bow"/><path d="M12 40L32 52L52 40" class="game-string"/><path d="M32 52V14" class="game-bow"/><path d="M32 6l7 12H25z" class="game-tip"/></svg>
+          </button>
+        </div>
+
+        <div class="game-screen" data-screen="menu">
+          <div class="game-panel">
+            <p class="eyebrow">Mini-game</p>
+            <h1>The Siege of 3601</h1>
+            <p>Lucifer wants the throne of Kingdom 3601 and is sending an army of barbarians to take it. You are Soul, the King. Five battles stand between Lucifer and the castle.</p>
+            <ul class="game-keys">
+              <li><kbd>←</kbd> <kbd>→</kbd> Move</li>
+              <li><kbd>Space</kbd> Shoot (hold)</li>
+              <li><kbd>P</kbd> Pause</li>
+              <li><kbd>M</kbd> Sound</li>
+            </ul>
+            <p class="game-touch-help">Left thumb to move, right thumb to shoot. Hold the button to keep shooting.</p>
+            <button type="button" class="game-primary" data-action="start" disabled>Defend the kingdom</button>
+            <noscript><p>The game needs JavaScript to run.</p></noscript>
+          </div>
+        </div>
+
+        <div class="game-screen" data-screen="intro" hidden>
+          <div class="game-panel">
+            <div data-level-text="1"><p class="eyebrow">Level 1</p><h2>The First Horns</h2><p>Night falls on 3601. Lucifer appears on the ridge and throws the first barbarians at the castle. If three of them cross the line, the castle falls.</p></div>
+            <div data-level-text="2" hidden><p class="eyebrow">Level 2</p><h2>Fog on the Border</h2><p>The scouts run fast and zigzag through the fog. Aim ahead of them.</p></div>
+            <div data-level-text="3" hidden><p class="eyebrow">Level 3</p><h2>The Burning Plains</h2><p>The horizon is on fire. Lucifer now sends brutes: it takes three arrows to bring one down.</p></div>
+            <div data-level-text="4" hidden><p class="eyebrow">Level 4</p><h2>Storm over the Walls</h2><p>Lucifer throws the whole army in, two barbarians at a time. Hold the gate until dawn.</p></div>
+            <div data-level-text="5" hidden><p class="eyebrow">Level 5</p><h2>The Duel</h2><p>No army left. Lucifer comes alone, to settle this with Soul. Dodge the fire, shoot back, and empty Lucifer's health bar.</p></div>
+            <button type="button" class="game-primary" data-action="fight">To battle!</button>
+          </div>
+        </div>
+
+        <div class="game-screen" data-screen="paused" hidden>
+          <div class="game-panel">
+            <h2>Paused</h2>
+            <button type="button" class="game-primary" data-action="resume">Resume</button>
+            <button type="button" class="game-secondary" data-action="retry">Restart the level</button>
+            <button type="button" class="game-secondary" data-action="menu">Back to the title</button>
+          </div>
+        </div>
+
+        <div class="game-screen" data-screen="won" hidden>
+          <div class="game-panel">
+            <h2>The castle holds</h2>
+            <p>Lucifer falls back, but not for long.</p>
+            <button type="button" class="game-primary" data-action="next">Next level</button>
+          </div>
+        </div>
+
+        <div class="game-screen" data-screen="lost" hidden>
+          <div class="game-panel">
+            <h2>The castle has fallen</h2>
+            <p>Lucifer already has an eye on the throne. The kingdom needs its King back on the wall.</p>
+            <button type="button" class="game-primary" data-action="retry">Try again</button>
+            <button type="button" class="game-secondary" data-action="menu">Back to the title</button>
+          </div>
+        </div>
+
+        <div class="game-screen" data-screen="victory" hidden>
+          <div class="game-panel">
+            <p class="eyebrow">Victory</p>
+            <h2>Kingdom 3601 stands</h2>
+            <p>Lucifer is on the run. Soul keeps the crown, and the banners of 3601 still fly over the castle.</p>
+            <button type="button" class="game-primary" data-action="start">Play again</button>
+            <button type="button" class="game-secondary" data-action="menu">Back to the title</button>
+          </div>
+        </div>
+      </div>
+
+      <svg width="0" height="0" class="game-symbols" aria-hidden="true">
+        <defs>
+          <linearGradient id="game-life-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa8f5"/><stop offset="1" stop-color="#26468f"/></linearGradient>
+          <symbol id="game-life" viewBox="0 0 24 26"><path d="M12 1.5L22 5V12.5C22 18.5 17.5 22.5 12 24.8C6.5 22.5 2 18.5 2 12.5V5Z" fill="url(#game-life-fill)" stroke="#e9c871" stroke-width="1.8"/><path d="M7 15.5L6.3 9.2L9.5 11.2L12 7.5L14.5 11.2L17.7 9.2L17 15.5Z" fill="#f6e09a"/></symbol>
+        </defs>
+      </svg>
+    </section>
+
+    <script type="importmap">
+{
+  "imports": {
+    "./js/game/audio/arrangement.js": "./js/game/audio/arrangement.js?v=4c471b52",
+    "./js/game/audio/effect-player.js": "./js/game/audio/effect-player.js?v=4c471b52",
+    "./js/game/audio/effects.js": "./js/game/audio/effects.js?v=4c471b52",
+    "./js/game/audio/mixer.js": "./js/game/audio/mixer.js?v=4c471b52",
+    "./js/game/audio/music-player.js": "./js/game/audio/music-player.js?v=4c471b52",
+    "./js/game/audio/notation.js": "./js/game/audio/notation.js?v=4c471b52",
+    "./js/game/audio/orchestra.js": "./js/game/audio/orchestra.js?v=4c471b52",
+    "./js/game/audio/percussion.js": "./js/game/audio/percussion.js?v=4c471b52",
+    "./js/game/audio/renderer.js": "./js/game/audio/renderer.js?v=4c471b52",
+    "./js/game/audio/samples.js": "./js/game/audio/samples.js?v=4c471b52",
+    "./js/game/audio/scores.js": "./js/game/audio/scores.js?v=4c471b52",
+    "./js/game/audio/sections.js": "./js/game/audio/sections.js?v=4c471b52",
+    "./js/game/audio/synthesis.js": "./js/game/audio/synthesis.js?v=4c471b52",
+    "./js/game/audio.js": "./js/game/audio.js?v=4c471b52",
+    "./js/game/canvas.js": "./js/game/canvas.js?v=4c471b52",
+    "./js/game/characters/arrow.js": "./js/game/characters/arrow.js?v=4c471b52",
+    "./js/game/characters/barbarian-body.js": "./js/game/characters/barbarian-body.js?v=4c471b52",
+    "./js/game/characters/barbarian.js": "./js/game/characters/barbarian.js?v=4c471b52",
+    "./js/game/characters/brute.js": "./js/game/characters/brute.js?v=4c471b52",
+    "./js/game/characters/fire.js": "./js/game/characters/fire.js?v=4c471b52",
+    "./js/game/characters/lucifer-parts.js": "./js/game/characters/lucifer-parts.js?v=4c471b52",
+    "./js/game/characters/lucifer.js": "./js/game/characters/lucifer.js?v=4c471b52",
+    "./js/game/characters/motion.js": "./js/game/characters/motion.js?v=4c471b52",
+    "./js/game/characters/projectile.js": "./js/game/characters/projectile.js?v=4c471b52",
+    "./js/game/characters/raider.js": "./js/game/characters/raider.js?v=4c471b52",
+    "./js/game/characters/runner.js": "./js/game/characters/runner.js?v=4c471b52",
+    "./js/game/characters/shapes.js": "./js/game/characters/shapes.js?v=4c471b52",
+    "./js/game/characters/soul.js": "./js/game/characters/soul.js?v=4c471b52",
+    "./js/game/characters/sprites.js": "./js/game/characters/sprites.js?v=4c471b52",
+    "./js/game/characters.js": "./js/game/characters.js?v=4c471b52",
+    "./js/game/config.js": "./js/game/config.js?v=4c471b52",
+    "./js/game/duel.js": "./js/game/duel.js?v=4c471b52",
+    "./js/game/effects.js": "./js/game/effects.js?v=4c471b52",
+    "./js/game/hud.js": "./js/game/hud.js?v=4c471b52",
+    "./js/game/input.js": "./js/game/input.js?v=4c471b52",
+    "./js/game/lucifer.js": "./js/game/lucifer.js?v=4c471b52",
+    "./js/game/main.js": "./js/game/main.js?v=4c471b52",
+    "./js/game/numbers.js": "./js/game/numbers.js?v=4c471b52",
+    "./js/game/outcome.js": "./js/game/outcome.js?v=4c471b52",
+    "./js/game/renderer.js": "./js/game/renderer.js?v=4c471b52",
+    "./js/game/rules.js": "./js/game/rules.js?v=4c471b52",
+    "./js/game/scene/atmosphere.js": "./js/game/scene/atmosphere.js?v=4c471b52",
+    "./js/game/scene/banners.js": "./js/game/scene/banners.js?v=4c471b52",
+    "./js/game/scene/castle.js": "./js/game/scene/castle.js?v=4c471b52",
+    "./js/game/scene/color.js": "./js/game/scene/color.js?v=4c471b52",
+    "./js/game/scene/land.js": "./js/game/scene/land.js?v=4c471b52",
+    "./js/game/scene/layers.js": "./js/game/scene/layers.js?v=4c471b52",
+    "./js/game/scene/moods.js": "./js/game/scene/moods.js?v=4c471b52",
+    "./js/game/scene/noise.js": "./js/game/scene/noise.js?v=4c471b52",
+    "./js/game/scene/sky.js": "./js/game/scene/sky.js?v=4c471b52",
+    "./js/game/scene/sprites.js": "./js/game/scene/sprites.js?v=4c471b52",
+    "./js/game/scene.js": "./js/game/scene.js?v=4c471b52",
+    "./js/game/soul.js": "./js/game/soul.js?v=4c471b52",
+    "./js/game/view.js": "./js/game/view.js?v=4c471b52",
+    "./js/game/waves.js": "./js/game/waves.js?v=4c471b52"
+  }
+}
+    </script>
+    <script type="module" src="js/game/main.js?v=4c471b52"></script>
+  </main>
+
+
+  <footer class="site-footer">
+    <p>Kingdom 3601 · Fan site, not affiliated with Lilith Games.</p>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.tagName === "A") navLinks.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

@@ -5,6 +5,7 @@ Sources live in _src/ (the leading underscore keeps them off GitHub Pages):
   pages/*.html    the <main> of each page, with {{key}} placeholders
   i18n/*.json     one translation file per language
   data/stats.json KvK figures shown on the stats page
+The game is hand-written in js/game/ and css/game.css: only its page is built here.
 
 English is written to the repository root, other languages to their own folder (fr/, es/, ru/).
 Run: python3 build.py
@@ -20,8 +21,8 @@ SRC = ROOT / "_src"
 SITE_URL = "https://rok-3601-kingdom.github.io/"
 LANGUAGES = ["en", "fr", "es", "ru"]  # The first one is served from the root.
 LANGUAGE_NAMES = {"en": "EN · English", "fr": "FR · Français", "es": "ES · Español", "ru": "RU · Русский"}
-PAGES = ["index", "recruitment", "stats", "rules", "leadership"]
-NAV_PAGES = ["recruitment", "stats", "rules", "leadership"]
+PAGES = ["index", "recruitment", "stats", "rules", "leadership", "game"]
+NAV_PAGES = ["recruitment", "stats", "rules", "leadership", "game"]
 KINGDOM_OPENED = datetime(2024, 8, 20, 18, 36, tzinfo=timezone.utc)
 METRICS = ["kp", "deads", "acclaim", "heals"]
 PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
@@ -155,6 +156,23 @@ def alternate_links(page):
     return "\n".join(links)
 
 
+def content_version(paths):
+    """Changes with the files, so browsers never keep an old copy after a deploy."""
+    digest = hashlib.sha256()
+    for path in paths:
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:8]
+
+
+def game_values(root):
+    modules = sorted((ROOT / "js" / "game").rglob("*.js"))
+    version = content_version([*modules, ROOT / "css" / "game.css"])
+    urls = [f"{root or './'}{module.relative_to(ROOT).as_posix()}" for module in modules]
+    # Modules import each other by plain path: the import map adds the version to every one of them.
+    import_map = {"imports": {url: f"{url}?v={version}" for url in urls}}
+    return {"game_version": version, "game_import_map": json.dumps(import_map, indent=2)}
+
+
 def load_json(path):
     with open(path, encoding="utf-8") as file:
         return json.load(file)
@@ -174,14 +192,13 @@ def build():
     stats = load_json(SRC / "data" / "stats.json")
     translations = {lang: load_json(SRC / "i18n" / f"{lang}.json") for lang in LANGUAGES}
     check_same_keys(translations)
-    # Changes with the stylesheet, so browsers never keep an old copy after a deploy.
-    css_version = hashlib.sha256((ROOT / "css" / "style.css").read_bytes()).hexdigest()[:8]
+    css_version = content_version([ROOT / "css" / "style.css"])
 
     for lang, t in translations.items():
         root = "../" if language_folder(lang) else ""
         out_dir = ROOT / language_folder(lang)
         out_dir.mkdir(exist_ok=True)
-        language_values = {**t, **stats_values(t, stats),
+        language_values = {**t, **stats_values(t, stats), **game_values(root),
                            "root": root,
                            "css_version": css_version,
                            "kingdom_opened_iso": KINGDOM_OPENED.strftime("%Y-%m-%dT%H:%M:%SZ"),

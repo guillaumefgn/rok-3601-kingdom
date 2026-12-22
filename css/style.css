@@ -43,11 +43,11 @@ strong { color: #fff; }
 }
 .nav-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
 .crest { display: block; width: 40px; height: 40px; }
-.nav-links { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+.nav-links { list-style: none; display: flex; gap: clamp(12px, 2.2vw, 28px); margin: 0; padding: 0; }
 .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; transition: color .2s; }
 .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 .nav-toggle { display: none; background: none; border: 0; color: var(--text); font-size: 1.5rem; cursor: pointer; }
-.nav-right { display: flex; align-items: center; gap: 28px; }
+.nav-right { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 28px); }
 .lang-switch {
   background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
   padding: 6px 8px; font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer;
@@ -207,7 +207,10 @@ main > .section:first-child { padding-top: 32px; }
 .site-footer { text-align: center; padding: 30px 20px; color: var(--text-muted); font-size: .85rem; border-top: 1px solid var(--border); }
 
 /* Responsive */
-@media (max-width: 760px) {
+@media (min-width: 801px) {
+  .nav-brand { white-space: nowrap; }
+}
+@media (max-width: 800px) {
   .nav-toggle { display: block; }
   .nav-right { gap: 10px; }
   .nav-links {

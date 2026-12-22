@@ -1,0 +1,123 @@
+  <main>
+    <link rel="stylesheet" href="{{root}}css/game.css?v={{game_version}}">
+
+    <!-- GAME: the code is in js/game/. Every text is here, so that the scripts hold none. -->
+    <section id="game" class="game" data-current="menu">
+      <div class="game-stage" tabindex="-1">
+        <canvas role="img" aria-label="{{game_canvas_label}}"></canvas>
+
+        <div class="game-hud" data-mode="waves">
+          <div class="game-hud-info">
+            <span class="game-badge">{{game_level}} <b data-hud="level">1</b></span>
+            <span class="game-badge game-waves-only">{{game_wave}} <b><span data-hud="wave">1</span>/<span data-hud="wave-count">3</span></b></span>
+          </div>
+          <div class="game-lives game-waves-only" data-hud="lives" role="meter" aria-label="{{game_lives}}" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3">
+            <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#game-life"/></svg>
+            <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#game-life"/></svg>
+            <svg viewBox="0 0 24 26" aria-hidden="true"><use href="#game-life"/></svg>
+          </div>
+          <div class="game-bars game-duel-only">
+            <div class="game-bar"><span>Lucifer</span><div class="game-bar-track is-lucifer" data-hud="lucifer-bar" role="meter" aria-label="Lucifer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div></div>
+            <div class="game-bar"><span>Soul</span><div class="game-bar-track is-soul" data-hud="soul-bar" role="meter" aria-label="Soul" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div></div>
+          </div>
+        </div>
+
+        <div class="game-tools">
+          <button type="button" class="game-tool" data-action="mute" aria-pressed="false" aria-label="{{game_mute_label}}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="game-sound-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="game-sound-off" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+          </button>
+          <button type="button" class="game-tool" data-action="pause" aria-label="{{game_pause_label}}" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+          </button>
+        </div>
+
+        <p class="game-wave-banner" aria-hidden="true">{{game_wave}} <span data-hud="wave">1</span></p>
+
+        <div class="game-touch">
+          <div class="game-move" role="group" aria-label="{{game_move_label}}">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M31 9L13 24l18 15z"/></svg>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 9l18 15-18 15z"/></svg>
+          </div>
+          <button type="button" class="game-fire" aria-label="{{game_fire_label}}">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 40C14 22 50 22 52 40" class="game-bow"/><path d="M12 40L32 52L52 40" class="game-string"/><path d="M32 52V14" class="game-bow"/><path d="M32 6l7 12H25z" class="game-tip"/></svg>
+          </button>
+        </div>
+
+        <div class="game-screen" data-screen="menu">
+          <div class="game-panel">
+            <p class="eyebrow">{{game_eyebrow}}</p>
+            <h1>{{game_title}}</h1>
+            <p>{{game_story}}</p>
+            <ul class="game-keys">
+              <li><kbd>←</kbd> <kbd>→</kbd> {{game_help_move}}</li>
+              <li><kbd>{{game_key_space}}</kbd> {{game_help_shoot}}</li>
+              <li><kbd>P</kbd> {{game_help_pause}}</li>
+              <li><kbd>M</kbd> {{game_help_mute}}</li>
+            </ul>
+            <p class="game-touch-help">{{game_help_touch}}</p>
+            <button type="button" class="game-primary" data-action="start" disabled>{{game_start}}</button>
+            <noscript><p>{{game_no_script}}</p></noscript>
+          </div>
+        </div>
+
+        <div class="game-screen" data-screen="intro" hidden>
+          <div class="game-panel">
+            <div data-level-text="1"><p class="eyebrow">{{game_level}} 1</p><h2>{{game_level_1_title}}</h2><p>{{game_level_1_text}}</p></div>
+            <div data-level-text="2" hidden><p class="eyebrow">{{game_level}} 2</p><h2>{{game_level_2_title}}</h2><p>{{game_level_2_text}}</p></div>
+            <div data-level-text="3" hidden><p class="eyebrow">{{game_level}} 3</p><h2>{{game_level_3_title}}</h2><p>{{game_level_3_text}}</p></div>
+            <div data-level-text="4" hidden><p class="eyebrow">{{game_level}} 4</p><h2>{{game_level_4_title}}</h2><p>{{game_level_4_text}}</p></div>
+            <div data-level-text="5" hidden><p class="eyebrow">{{game_level}} 5</p><h2>{{game_level_5_title}}</h2><p>{{game_level_5_text}}</p></div>
+            <button type="button" class="game-primary" data-action="fight">{{game_fight}}</button>
+          </div>
+        </div>
+
+        <div class="game-screen" data-screen="paused" hidden>
+          <div class="game-panel">
+            <h2>{{game_paused_title}}</h2>
+            <button type="button" class="game-primary" data-action="resume">{{game_resume}}</button>
+            <button type="button" class="game-secondary" data-action="retry">{{game_restart}}</button>
+            <button type="button" class="game-secondary" data-action="menu">{{game_menu}}</button>
+          </div>
+        </div>
+
+        <div class="game-screen" data-screen="won" hidden>
+          <div class="game-panel">
+            <h2>{{game_won_title}}</h2>
+            <p>{{game_won_text}}</p>
+            <button type="button" class="game-primary" data-action="next">{{game_next}}</button>
+          </div>
+        </div>
+
+        <div class="game-screen" data-screen="lost" hidden>
+          <div class="game-panel">
+            <h2>{{game_lost_title}}</h2>
+            <p>{{game_lost_text}}</p>
+            <button type="button" class="game-primary" data-action="retry">{{game_retry}}</button>
+            <button type="button" class="game-secondary" data-action="menu">{{game_menu}}</button>
+          </div>
+        </div>
+
+        <div class="game-screen" data-screen="victory" hidden>
+          <div class="game-panel">
+            <p class="eyebrow">{{game_victory_eyebrow}}</p>
+            <h2>{{game_victory_title}}</h2>
+            <p>{{game_victory_text}}</p>
+            <button type="button" class="game-primary" data-action="start">{{game_replay}}</button>
+            <button type="button" class="game-secondary" data-action="menu">{{game_menu}}</button>
+          </div>
+        </div>
+      </div>
+
+      <svg width="0" height="0" class="game-symbols" aria-hidden="true">
+        <defs>
+          <linearGradient id="game-life-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa8f5"/><stop offset="1" stop-color="#26468f"/></linearGradient>
+          <symbol id="game-life" viewBox="0 0 24 26"><path d="M12 1.5L22 5V12.5C22 18.5 17.5 22.5 12 24.8C6.5 22.5 2 18.5 2 12.5V5Z" fill="url(#game-life-fill)" stroke="#e9c871" stroke-width="1.8"/><path d="M7 15.5L6.3 9.2L9.5 11.2L12 7.5L14.5 11.2L17.7 9.2L17 15.5Z" fill="#f6e09a"/></symbol>
+        </defs>
+      </svg>
+    </section>
+
+    <script type="importmap">
+{{game_import_map}}
+    </script>
+    <script type="module" src="{{root}}js/game/main.js?v={{game_version}}"></script>
+  </main>
