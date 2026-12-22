@@ -142,7 +142,7 @@ main > .section:first-child { padding-top: 32px; }
   content: ""; position: absolute; inset: 8px; pointer-events: none;
   border: 1px solid rgba(217, 180, 90, .35); border-radius: calc(var(--radius) - 5px);
 }
-.king-emblem { display: block; width: 200px; max-width: 100%; margin: 0 auto 10px; }
+.king-emblem { display: block; overflow: visible; width: 200px; max-width: 100%; margin: 0 auto 10px; }
 .king-emblem text { text-anchor: middle; font-family: Georgia, serif; font-size: 34px; font-weight: 700; fill: var(--text); }
 .leader.king h3 { font-size: 1.6rem; }
 .leader.king .leader-role { font-size: 1rem; letter-spacing: .12em; text-transform: uppercase; }
@@ -152,6 +152,18 @@ main > .section:first-child { padding-top: 32px; }
 }
 .avatar text { text-anchor: middle; font-family: Georgia, serif; font-size: 30px; font-weight: 700; fill: var(--text); }
 .leader h3 { font-size: 1.2rem; margin-bottom: 4px; }
+/* Cards with a personal decoration: --tint colours the border and the glow */
+.leader.themed {
+  border-color: rgba(var(--tint), .6);
+  background: radial-gradient(circle at 50% 24%, rgba(var(--tint), .2), transparent 60%), var(--surface);
+}
+.leader.gems { --tint: 232, 69, 90; }
+.leader.dictator { --tint: 140, 148, 90; }
+.leader.teddy { --tint: 201, 143, 86; }
+.leader.penguin { --tint: 143, 211, 240; }
+.leader.pizza { --tint: 247, 201, 72; }
+.emblem { display: block; width: 160px; height: 100px; margin: 0 auto 10px; overflow: visible; }
+.emblem text { text-anchor: middle; font-family: Georgia, serif; font-size: 30px; font-weight: 700; fill: var(--text); }
 .leader-role { color: var(--accent); font-weight: 600; font-size: .9rem; margin-bottom: 10px; }
 .leader-bio { color: var(--text-muted); font-size: .9rem; margin: 0; }
 .leader-discord { color: var(--text-muted); font-size: .85rem; margin: 14px 0 0; }
