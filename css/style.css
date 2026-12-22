@@ -164,6 +164,7 @@ main > .section:first-child { padding-top: 32px; }
 .leader.pizza { --tint: 247, 201, 72; }
 .emblem { display: block; width: 160px; height: 100px; margin: 0 auto 10px; overflow: visible; }
 .emblem text { text-anchor: middle; font-family: Georgia, serif; font-size: 30px; font-weight: 700; fill: var(--text); }
+.emblem .bark { font-size: 15px; fill: #173a57; }
 .leader-role { color: var(--accent); font-weight: 600; font-size: .9rem; margin-bottom: 10px; }
 .leader-bio { color: var(--text-muted); font-size: .9rem; margin: 0; }
 .leader-discord { color: var(--text-muted); font-size: .85rem; margin: 14px 0 0; }
